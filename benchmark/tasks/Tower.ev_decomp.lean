@@ -1,0 +1,113 @@
+/-
+  The concrete Falcon tower  R k = ℤ[X]/(X^(2^k)+1).
+
+  * `ι k : R k →+* R (k+1)` is induced by X ↦ X²,
+  * `σ k : R (k+1) →+* R (k+1)` is induced by X ↦ -X,
+  * `N k : R (k+1) → R k` is the field norm: writing f(X) = a(X²) + X·b(X²),
+    `N f = a² - X·b²`.
+
+  Main results:
+  * `hN : ι (N f) = f * σ f`, hence `level k : TowerLevel (R k) (R (k+1))`;
+  * `N_mk` : `N` is well defined, i.e. `N (mk p) = mk (ev p ^ 2 - X * od p ^ 2)` for
+    *every* representative `p` (so `N` really is the even/odd-part formula);
+  * `R0Equiv : R 0 ≃ₐ[ℤ] ℤ`, the base of the tower (X ↦ -1).
+-/
+import Mathlib.RingTheory.AdjoinRoot
+import Mathlib.Algebra.Polynomial.Expand
+import Mathlib.Algebra.Polynomial.Inductions
+import FnDsaVerif.NTRUSolve
+
+namespace FnDsa.Tower
+
+open Polynomial
+
+/-! ### The rings -/
+
+/-- The defining polynomial `X^(2^k) + 1` of level `k`. -/
+noncomputable def φ (k : ℕ) : ℤ[X] := X ^ (2 ^ k) + 1
+
+/-- Level `k` of the tower: `ℤ[X]/(X^(2^k)+1)`. -/
+abbrev R (k : ℕ) : Type := AdjoinRoot (φ k)
+
+/-- The generator `X` of level `k`. -/
+noncomputable abbrev x (k : ℕ) : R k := AdjoinRoot.root (φ k)
+
+theorem x_pow (k : ℕ) : x k ^ (2 ^ k) = -1 := by
+  have h := AdjoinRoot.mk_self (f := φ k)
+  simp only [φ] at h
+  exact eq_neg_of_add_eq_zero_left h
+
+theorem expand_φ (k : ℕ) : expand ℤ 2 (φ k) = φ (k + 1) := by
+  simp only [φ, map_add, map_pow, expand_X, map_one, ← pow_mul, ← pow_succ']
+
+/-! ### The embedding `ι` (X ↦ X²) and the conjugation `σ` (X ↦ -X) -/
+
+/-- `ι` as a `ℤ`-algebra map. -/
+noncomputable def ιA (k : ℕ) : R k →ₐ[ℤ] R (k + 1) :=
+  AdjoinRoot.liftAlgHom (φ k) (Algebra.ofId ℤ _) (x (k + 1) ^ 2) (by
+    simp only [φ, eval₂_add, eval₂_X_pow, eval₂_one, ← pow_mul, ← pow_succ', x_pow,
+      neg_add_cancel])
+
+/-- `σ` as a `ℤ`-algebra map. Well defined because `2^(k+1)` is even, so
+`(-X)^(2^(k+1)) + 1 = X^(2^(k+1)) + 1`. -/
+noncomputable def σA (k : ℕ) : R (k + 1) →ₐ[ℤ] R (k + 1) :=
+  AdjoinRoot.liftAlgHom (φ (k + 1)) (Algebra.ofId ℤ _) (-x (k + 1)) (by
+    simp only [φ, eval₂_add, eval₂_X_pow, eval₂_one]
+    rw [Even.neg_pow (Nat.even_pow.mpr ⟨even_two, k.succ_ne_zero⟩), x_pow, neg_add_cancel])
+
+/-- The embedding `R k → R (k+1)`, `X ↦ X²`. -/
+noncomputable def ι (k : ℕ) : R k →+* R (k + 1) := (ιA k).toRingHom
+
+/-- The conjugation of `R (k+1)` over `R k`, `X ↦ -X`. -/
+noncomputable def σ (k : ℕ) : R (k + 1) →+* R (k + 1) := (σA k).toRingHom
+
+theorem ιA_x (k : ℕ) : ιA k (x k) = x (k + 1) ^ 2 := AdjoinRoot.liftAlgHom_root _ _ _ _
+
+theorem σA_x (k : ℕ) : σA k (x (k + 1)) = -x (k + 1) := AdjoinRoot.liftAlgHom_root _ _ _ _
+
+@[simp] theorem ι_apply (k : ℕ) (y : R k) : ι k y = ιA k y := rfl
+
+@[simp] theorem σ_apply (k : ℕ) (y : R (k + 1)) : σ k y = σA k y := rfl
+
+@[simp] theorem ι_x (k : ℕ) : ι k (x k) = x (k + 1) ^ 2 := ιA_x k
+
+@[simp] theorem σ_x (k : ℕ) : σ k (x (k + 1)) = -x (k + 1) := σA_x k
+
+/-- `σ` fixes the image of `ι`. -/
+theorem σ_ι (k : ℕ) (y : R k) : σ k (ι k y) = ι k y := by
+  have h : (σA k).comp (ιA k) = ιA k :=
+    AdjoinRoot.algHom_ext (by rw [AlgHom.comp_apply, ιA_x, map_pow, σA_x, neg_sq])
+  exact DFunLike.congr_fun h y
+
+/-- `σ` is an involution. -/
+theorem σ_σ (k : ℕ) (y : R (k + 1)) : σ k (σ k y) = y := by
+  have h : (σA k).comp (σA k) = AlgHom.id ℤ _ :=
+    AdjoinRoot.algHom_ext (by rw [AlgHom.comp_apply, σA_x, map_neg, σA_x, neg_neg]; rfl)
+  exact DFunLike.congr_fun h y
+
+/-! ### Even / odd parts of an integer polynomial -/
+
+/-- Even part: `ev p` is `a` in `p(X) = a(X²) + X·b(X²)`. -/
+noncomputable def ev (p : ℤ[X]) : ℤ[X] := contract 2 p
+
+/-- Odd part: `od p` is `b` in `p(X) = a(X²) + X·b(X²)`. -/
+noncomputable def od (p : ℤ[X]) : ℤ[X] := contract 2 p.divX
+
+/-- Every polynomial splits as `p(X) = a(X²) + X·b(X²)`. -/
+theorem decomp (p : ℤ[X]) : p = expand ℤ 2 (ev p) + X * expand ℤ 2 (od p) := by
+  ext n
+  rcases n with _ | n
+  · simp [ev, coeff_expand two_pos, coeff_contract two_ne_zero]
+  · rw [coeff_add, coeff_X_mul, coeff_expand two_pos, coeff_expand two_pos, ev, od,
+      coeff_contract two_ne_zero, coeff_contract two_ne_zero, coeff_divX]
+    split_ifs with h1 h2 h2
+    · omega
+    · rw [Nat.div_mul_cancel h1, add_zero]
+    · rw [Nat.div_mul_cancel h2, zero_add]
+    · omega
+
+/-- The splitting is unique: the even part of `a(X²) + X·b(X²)` is `a`. -/
+theorem ev_decomp (a b : ℤ[X]) : ev (expand ℤ 2 a + X * expand ℤ 2 b) = a := by
+  sorry
+
+end FnDsa.Tower

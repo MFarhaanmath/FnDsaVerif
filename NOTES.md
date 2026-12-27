@@ -94,3 +94,44 @@ Findings
   test side confirms σ = id really breaks the equation (80/81).
 - The surviving 1/81 for M1/M3 is a logn = 1 pair whose odd coefficients make σ g = g
   irrelevant; M2 changes the norms, so fewer pairs are solvable (34 instead of 81).
+
+## T7. Stretch
+### Babai size bound (`FnDsaVerif/SizeBound.lean`)
+Stated over `K n = ℚ[X]/(X^(2^n)+1)` with coefficient norms from
+`AdjoinRoot.powerBasis'`:
+- `GramSchmidtIdentity` — `(F − μf)·D = −q·g*`, `(G − μg)·D = q·f*` where
+  `D = ff* + gg*`, `μD = Ff* + Gg*`. **Proved** (`gramSchmidtIdentity_holds`, two
+  `linear_combination`s), since it is pure algebra.
+- `BabaiSizeBound` — if `‖μ − k‖∞ ≤ 1/2` then
+  `‖(F − kf, G − kg)‖₂ ≤ ‖(F − μf, G − μg)‖₂ + (2^n/2)·‖(f, g)‖₂`. **Stated only** (a `Prop`).
+
+Proof plan for `BabaiSizeBound`:
+1. `F − kf = (F − μf) + (μ − k)f` (ring), same for G; triangle inequality for the pair
+   ℓ2 norm (`l2pair` is the Euclidean norm of `Fin dim ⊕ Fin dim → ℝ`; transport via
+   `EuclideanSpace` / `PiLp` to get `norm_add_le`).
+2. Multiplication by `root^i` permutes coefficients up to sign (from
+   `root^(2^n) = −1`, `rootQ_pow`), so it is an isometry for the coefficient norm;
+   lemma: `coeffK (root * a) i = ± coeffK a (i − 1 mod N)` via
+   `AdjoinRoot.powerBasis'` + `modByMonic` of `X * p`.
+3. Write `c = μ − k = Σ cᵢ rootⁱ`; `‖c·(f,g)‖ ≤ Σ |cᵢ|·‖(f,g)‖ ≤ N·‖c‖∞·‖(f,g)‖ ≤ (N/2)‖(f,g)‖`.
+4. Optional sharpening to Falcon's actual bound: use `GramSchmidtIdentity` to rewrite
+   the first term as `q·‖(g*, f*)/D‖` (needs `K n` a field: irreducibility of the
+   cyclotomic polynomial `X^(2^n)+1` over ℚ — Mathlib `cyclotomic` + `cyclotomic_eq_X_pow_add_one`?
+   to check) and `‖a*‖ = ‖a‖`.
+Not in scope: building `adj` as a ring hom (`X ↦ −X^(N−1)`); the statement takes any map
+with `IsAdjoint`, which is enough for both statements.
+
+### Mitaka (`FnDsaVerif/Mitaka.lean`)
+Mitaka keygen = Falcon NTRUSolve on the same tower; differences are the (f, g)
+distribution, the α quality filter and the signer — none touch the completion step.
+All four Mitaka theorems are one-line reuses:
+`mitakaKeyGenCore_correct := falconSolve_correct`,
+`mitakaKeyGenCore_isSome_iff := falconSolve_isSome_iff`,
+`mitakaKeyGenCoreL_correct := solveL_correct`.
+**Reused unchanged: 18 named results/definitions** (`NtruEq`, `TowerLevel`, `solve`,
+`reduce_preserves`, `base_case`, `lift_preserves`, `solve_correct`, `Tower.level`, `hN`,
+`baseSolver`, `baseSolver_correct`, `falconSolve`, `falconSolve_correct`,
+`falconSolve_isSome_iff`, `falconSolve_exists`, `solveL`, `solveL_correct`,
+`checkNtru_sound`); transitively every one of the 60 library lemmas. New proof
+obligations for Mitaka keygen correctness: **0**. Out of scope: Mitaka's non-power-of-two
+parameter sets (different tower).

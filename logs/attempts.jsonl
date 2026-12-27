@@ -53,3 +53,12 @@
 {"task":"link","lemma":"VCVio outputs as Lean literals","outcome":"failure","error_type":"tactic-failure","note":"maxRecDepth on 1024-element list literals; switched to runtime JSON loading"}
 {"task":"link","lemma":"VCVio outputs certified by checkNtru","outcome":"success","error_type":null,"note":"67/67 logn 2..10; sympy 67/67"}
 {"task":"T5","lemma":"mutants M1-M5","outcome":"success","error_type":null,"note":"all 5 caught by proof; M5 missed by k=0 tests, caught with scalar k; T4 extended"}
+{"task":"T7","lemma":"SizeBound toK well-definedness","outcome":"failure","error_type":"tactic-failure","note":"simp unfolded φQ inside root's type; fixed via generic aeval_φQ"}
+{"task":"T7","lemma":"linf","outcome":"failure","error_type":"missing-lemma","note":"Finset.sup' needs Nontrivial (K n); switched to NNReal sup"}
+{"task":"T7","lemma":"aeval_φQ","outcome":"success","error_type":null,"reused_mathlib":["Polynomial.aeval_X_pow"]}
+{"task":"T7","lemma":"rootQ_pow","outcome":"success","error_type":null,"reused_mathlib":["AdjoinRoot.aeval_eq","AdjoinRoot.mk_self"]}
+{"task":"T7","lemma":"gramSchmidtIdentity_holds","outcome":"success","error_type":null,"reused_mathlib":[]}
+{"task":"T7","lemma":"BabaiSizeBound","outcome":"stated-only","error_type":null,"note":"per task: state, do not prove"}
+{"task":"T7","lemma":"mitakaKeyGenCore_correct","outcome":"success","error_type":null,"reused_project":["falconSolve_correct"]}
+{"task":"T7","lemma":"mitakaKeyGenCore_isSome_iff","outcome":"success","error_type":null,"reused_project":["falconSolve_isSome_iff"]}
+{"task":"T7","lemma":"mitakaKeyGenCoreL_correct","outcome":"success","error_type":null,"reused_project":["solveL_correct"]}

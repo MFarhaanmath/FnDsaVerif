@@ -1,0 +1,81 @@
+/-
+  A *verified* executable checker for the NTRU equation on coefficient lists.
+
+  Polynomials of `R n = ℤ[X]/(X^(2^n)+1)` are given by their `2^n` integer coefficients
+  (lowest degree first). `toR n l` is the element they denote. The negacyclic product
+  `mul` is executable, and `toR_mul` proves it is multiplication in `R n`.
+
+  `checkNtru_sound` : if `checkNtru n q f g F G = true` then `f*G - g*F = q` holds in `R n`
+  for the denoted elements. This is the bridge from any executable NTRU solver (our own in
+  `Exec.lean`, or VCVio's `Falcon.Concrete.NTRUSolver.solve_NTRU`) to the proved spec.
+-/
+import FnDsaVerif.Tower
+
+namespace FnDsa.Coeffs
+
+open FnDsa.Tower
+
+/-- The element of `R n` with coefficient list `l` (lowest degree first). -/
+noncomputable def toR (n : ℕ) : List ℤ → R n
+  | [] => 0
+  | c :: cs => (c : R n) + x n * toR n cs
+
+/-! ### Executable negacyclic arithmetic -/
+
+/-- Coefficientwise sum. -/
+def add (l l' : List ℤ) : List ℤ := List.zipWith (· + ·) l l'
+
+/-- Coefficientwise difference. -/
+def sub (l l' : List ℤ) : List ℤ := List.zipWith (· - ·) l l'
+
+/-- Scalar multiple. -/
+def smul (c : ℤ) (l : List ℤ) : List ℤ := l.map (c * ·)
+
+/-- Multiplication by `X` modulo `X^N + 1` (`N` = the length): rotate, negating the top
+coefficient. -/
+def mulX (l : List ℤ) : List ℤ :=
+  match l.reverse with
+  | [] => []
+  | a :: r => -a :: r.reverse
+
+/-- Negacyclic product (schoolbook, Horner in the first argument); the result has the
+length of the second argument. -/
+def mul : List ℤ → List ℤ → List ℤ
+  | [], b => List.replicate b.length 0
+  | a :: as, b => add (smul a b) (mulX (mul as b))
+
+/-- The constant polynomial `c` with `N` coefficients. -/
+def const (N : ℕ) (c : ℤ) : List ℤ := c :: List.replicate (N - 1) 0
+
+/-- **Executable NTRU check**: all four lists have `2^n` coefficients and
+`f*G - g*F = q` holds coefficientwise modulo `X^(2^n)+1`. -/
+def checkNtru (n : ℕ) (q : ℤ) (f g F G : List ℤ) : Bool :=
+  f.length == 2 ^ n && g.length == 2 ^ n && F.length == 2 ^ n && G.length == 2 ^ n &&
+    sub (mul f G) (mul g F) == const (2 ^ n) q
+
+/-! ### Lengths -/
+
+@[simp] theorem length_add (l l' : List ℤ) : (add l l').length = min l.length l'.length := by
+  simp [add]
+
+@[simp] theorem length_sub (l l' : List ℤ) : (sub l l').length = min l.length l'.length := by
+  simp [sub]
+
+@[simp] theorem length_smul (c : ℤ) (l : List ℤ) : (smul c l).length = l.length := by
+  simp [smul]
+
+@[simp] theorem length_mulX (l : List ℤ) : (mulX l).length = l.length := by
+  unfold mulX
+  split
+  · rename_i h; rw [List.reverse_eq_nil_iff] at h; simp [h]
+  · rename_i a r h
+    have := congrArg List.length h
+    simp only [List.length_reverse, List.length_cons] at this
+    simp [this]
+
+@[simp] theorem length_mul (a b : List ℤ) : (mul a b).length = b.length := by
+  induction a with
+  | nil => simp [mul]
+  | cons c as ih => simp [mul, ih]
+
+end FnDsa.Coeffs

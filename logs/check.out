@@ -1,7 +1,10 @@
 == lake build
-⚠ [1806/2198] Replayed FnDsaVerif.NTRUSolve
-⚠ [3969/3981] Replayed FnDsaVerif.Tower
-Build completed successfully (3981 jobs).
+⚠ [1660/1916] Replayed FnDsaVerif.NTRUSolve
+⚠ [3968/3982] Replayed FnDsaVerif.Tower
+✔ [4192/4223] Built FnDsaVerif.Mitaka (3.9s)
+⚠ [4843/4847] Built FnDsaVerif.SizeBound (3.7s)
+✔ [4845/4847] Built FnDsaVerif (2.9s)
+Build completed successfully (4847 jobs).
 == forbidden tokens
 none
 == axioms
@@ -27,6 +30,10 @@ none
 'FnDsa.Coeffs.toR_sigmaL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FnDsa.Coeffs.solveL_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FnDsa.VCVioLink.vcvio_output_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Mitaka.mitakaKeyGenCore_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Mitaka.mitakaKeyGenCore_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Mitaka.mitakaKeyGenCoreL_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.SizeBound.gramSchmidtIdentity_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
 == executable tests (T4)
 # n = 2: 20 solved, 20 pass checkNtru, 31 random pairs tried
 # n = 4: 20 solved, 20 pass checkNtru, 26 random pairs tried

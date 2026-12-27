@@ -1,0 +1,762 @@
+[
+ {
+  "id": "NTRUSolve.reduce_preserves",
+  "file": "NTRUSolve.reduce_preserves",
+  "module": "FnDsaVerif.NTRUSolve",
+  "name": "reduce_preserves",
+  "difficulty": "medium",
+  "mathlib_areas": [
+   "Tactic (ring/linear_combination)"
+  ],
+  "statement": "theorem reduce_preserves {R : Type*} [CommRing R] {q : ℤ} {f g F G : R} (k : R) (h : NtruEq q f g F G) : NtruEq q f g (F - k * f) (G - k * g)",
+  "reference_proof_lines": 3
+ },
+ {
+  "id": "NTRUSolve.base_case",
+  "file": "NTRUSolve.base_case",
+  "module": "FnDsaVerif.NTRUSolve",
+  "name": "base_case",
+  "difficulty": "medium",
+  "mathlib_areas": [
+   "Tactic (ring/linear_combination)"
+  ],
+  "statement": "theorem base_case {q f g u v : ℤ} (h : u * f + v * g = 1) : NtruEq q f g (-q * v) (q * u)",
+  "reference_proof_lines": 4
+ },
+ {
+  "id": "NTRUSolve.lift_preserves",
+  "file": "NTRUSolve.lift_preserves",
+  "module": "FnDsaVerif.NTRUSolve",
+  "name": "lift_preserves",
+  "difficulty": "medium",
+  "mathlib_areas": [
+   "Algebra.Ring.Hom",
+   "Tactic (ring/linear_combination)"
+  ],
+  "statement": "theorem lift_preserves {S R : Type*} [CommRing S] [CommRing R] (L : TowerLevel S R) {q : ℤ} {f g : R} {F' G' : S} (h : NtruEq q (L.N f) (L.N g) F' G') : NtruEq q f g (L.ι F' * L.σ g) (L.ι G' * L.σ f)",
+  "reference_proof_lines": 5
+ },
+ {
+  "id": "NTRUSolve.solve_correct",
+  "file": "NTRUSolve.solve_correct",
+  "module": "FnDsaVerif.NTRUSolve",
+  "name": "solve_correct",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Data.Option"
+  ],
+  "statement": "theorem solve_correct (q : ℤ) (base : T 0 → T 0 → Option (T 0 × T 0)) (red : ∀ k, T k → T k → T k → T k → T k) (hbase : ∀ f g F G, base f g = some (F, G) → NtruEq q f g F G) : ∀ (n : ℕ) (f g F G : T n), solve T L base red n f g = some (F, G) → NtruEq q f g F G",
+  "reference_proof_lines": 12
+ },
+ {
+  "id": "Tower.x_pow",
+  "file": "Tower.x_pow",
+  "module": "FnDsaVerif.Tower",
+  "name": "x_pow",
+  "difficulty": "medium",
+  "mathlib_areas": [
+   "RingTheory.AdjoinRoot"
+  ],
+  "statement": "theorem x_pow (k : ℕ) : x k ^ (2 ^ k) = -1",
+  "reference_proof_lines": 4
+ },
+ {
+  "id": "Tower.expand_φ",
+  "file": "Tower.expand_u3c6",
+  "module": "FnDsaVerif.Tower",
+  "name": "expand_φ",
+  "difficulty": "easy",
+  "mathlib_areas": [
+   "Algebra.Polynomial",
+   "Algebra.Ring.Hom"
+  ],
+  "statement": "theorem expand_φ (k : ℕ) : expand ℤ 2 (φ k) = φ (k + 1)",
+  "reference_proof_lines": 2
+ },
+ {
+  "id": "Tower.ιA_x",
+  "file": "Tower.u3b9A_x",
+  "module": "FnDsaVerif.Tower",
+  "name": "ιA_x",
+  "difficulty": "easy",
+  "mathlib_areas": [
+   "Algebra.Algebra.Hom",
+   "RingTheory.AdjoinRoot"
+  ],
+  "statement": "theorem ιA_x (k : ℕ) : ιA k (x k) = x (k + 1) ^ 2",
+  "reference_proof_lines": 1
+ },
+ {
+  "id": "Tower.σA_x",
+  "file": "Tower.u3c3A_x",
+  "module": "FnDsaVerif.Tower",
+  "name": "σA_x",
+  "difficulty": "easy",
+  "mathlib_areas": [
+   "Algebra.Algebra.Hom",
+   "RingTheory.AdjoinRoot"
+  ],
+  "statement": "theorem σA_x (k : ℕ) : σA k (x (k + 1)) = -x (k + 1)",
+  "reference_proof_lines": 1
+ },
+ {
+  "id": "Tower.ι_apply",
+  "file": "Tower.u3b9_apply",
+  "module": "FnDsaVerif.Tower",
+  "name": "ι_apply",
+  "difficulty": "easy",
+  "mathlib_areas": [],
+  "statement": "@[simp] theorem ι_apply (k : ℕ) (y : R k) : ι k y = ιA k y",
+  "reference_proof_lines": 1
+ },
+ {
+  "id": "Tower.σ_apply",
+  "file": "Tower.u3c3_apply",
+  "module": "FnDsaVerif.Tower",
+  "name": "σ_apply",
+  "difficulty": "easy",
+  "mathlib_areas": [],
+  "statement": "@[simp] theorem σ_apply (k : ℕ) (y : R (k + 1)) : σ k y = σA k y",
+  "reference_proof_lines": 1
+ },
+ {
+  "id": "Tower.ι_x",
+  "file": "Tower.u3b9_x",
+  "module": "FnDsaVerif.Tower",
+  "name": "ι_x",
+  "difficulty": "easy",
+  "mathlib_areas": [],
+  "statement": "@[simp] theorem ι_x (k : ℕ) : ι k (x k) = x (k + 1) ^ 2",
+  "reference_proof_lines": 1
+ },
+ {
+  "id": "Tower.σ_x",
+  "file": "Tower.u3c3_x",
+  "module": "FnDsaVerif.Tower",
+  "name": "σ_x",
+  "difficulty": "easy",
+  "mathlib_areas": [],
+  "statement": "@[simp] theorem σ_x (k : ℕ) : σ k (x (k + 1)) = -x (k + 1)",
+  "reference_proof_lines": 1
+ },
+ {
+  "id": "Tower.σ_ι",
+  "file": "Tower.u3c3_u3b9",
+  "module": "FnDsaVerif.Tower",
+  "name": "σ_ι",
+  "difficulty": "medium",
+  "mathlib_areas": [
+   "Algebra.Algebra.Hom",
+   "Algebra.Ring.Hom",
+   "RingTheory.AdjoinRoot"
+  ],
+  "statement": "theorem σ_ι (k : ℕ) (y : R k) : σ k (ι k y) = ι k y",
+  "reference_proof_lines": 4
+ },
+ {
+  "id": "Tower.σ_σ",
+  "file": "Tower.u3c3_u3c3",
+  "module": "FnDsaVerif.Tower",
+  "name": "σ_σ",
+  "difficulty": "medium",
+  "mathlib_areas": [
+   "Algebra.Algebra.Hom",
+   "RingTheory.AdjoinRoot"
+  ],
+  "statement": "theorem σ_σ (k : ℕ) (y : R (k + 1)) : σ k (σ k y) = y",
+  "reference_proof_lines": 4
+ },
+ {
+  "id": "Tower.decomp",
+  "file": "Tower.decomp",
+  "module": "FnDsaVerif.Tower",
+  "name": "decomp",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Algebra.Polynomial",
+   "Data.Nat (arithmetic)"
+  ],
+  "statement": "theorem decomp (p : ℤ[X]) : p = expand ℤ 2 (ev p) + X * expand ℤ 2 (od p)",
+  "reference_proof_lines": 11
+ },
+ {
+  "id": "Tower.ev_decomp",
+  "file": "Tower.ev_decomp",
+  "module": "FnDsaVerif.Tower",
+  "name": "ev_decomp",
+  "difficulty": "medium",
+  "mathlib_areas": [
+   "Algebra.Polynomial",
+   "Data.Nat (arithmetic)",
+   "Tactic (ring/linear_combination)"
+  ],
+  "statement": "theorem ev_decomp (a b : ℤ[X]) : ev (expand ℤ 2 a + X * expand ℤ 2 b) = a",
+  "reference_proof_lines": 8
+ },
+ {
+  "id": "Tower.od_decomp",
+  "file": "Tower.od_decomp",
+  "module": "FnDsaVerif.Tower",
+  "name": "od_decomp",
+  "difficulty": "medium",
+  "mathlib_areas": [
+   "Algebra.Polynomial",
+   "Data.Nat (arithmetic)"
+  ],
+  "statement": "theorem od_decomp (a b : ℤ[X]) : od (expand ℤ 2 a + X * expand ℤ 2 b) = b",
+  "reference_proof_lines": 5
+ },
+ {
+  "id": "Tower.mk_expand",
+  "file": "Tower.mk_expand",
+  "module": "FnDsaVerif.Tower",
+  "name": "mk_expand",
+  "difficulty": "medium",
+  "mathlib_areas": [
+   "Algebra.Polynomial",
+   "RingTheory.AdjoinRoot"
+  ],
+  "statement": "theorem mk_expand (k : ℕ) (a : ℤ[X]) : AdjoinRoot.mk (φ (k + 1)) (expand ℤ 2 a) = ι k (AdjoinRoot.mk (φ k) a)",
+  "reference_proof_lines": 3
+ },
+ {
+  "id": "Tower.mk_decomp",
+  "file": "Tower.mk_decomp",
+  "module": "FnDsaVerif.Tower",
+  "name": "mk_decomp",
+  "difficulty": "medium",
+  "mathlib_areas": [
+   "Algebra.Polynomial",
+   "Algebra.Ring.Hom",
+   "RingTheory.AdjoinRoot"
+  ],
+  "statement": "theorem mk_decomp (k : ℕ) (p : ℤ[X]) : AdjoinRoot.mk (φ (k + 1)) p = ι k (AdjoinRoot.mk (φ k) (ev p)) + x (k + 1) * ι k (AdjoinRoot.mk (φ k) (od p))",
+  "reference_proof_lines": 3
+ },
+ {
+  "id": "Tower.ι_mk_normPoly",
+  "file": "Tower.u3b9_mk_normPoly",
+  "module": "FnDsaVerif.Tower",
+  "name": "ι_mk_normPoly",
+  "difficulty": "medium",
+  "mathlib_areas": [
+   "Algebra.Polynomial",
+   "Algebra.Ring.Hom",
+   "RingTheory.AdjoinRoot",
+   "Tactic (ring/linear_combination)"
+  ],
+  "statement": "theorem ι_mk_normPoly (k : ℕ) (p : ℤ[X]) : ι k (AdjoinRoot.mk (φ k) (normPoly p)) = AdjoinRoot.mk (φ (k + 1)) p * σ k (AdjoinRoot.mk (φ (k + 1)) p)",
+  "reference_proof_lines": 4
+ },
+ {
+  "id": "Tower.mk_rep",
+  "file": "Tower.mk_rep",
+  "module": "FnDsaVerif.Tower",
+  "name": "mk_rep",
+  "difficulty": "easy",
+  "mathlib_areas": [
+   "RingTheory.AdjoinRoot"
+  ],
+  "statement": "theorem mk_rep (k : ℕ) (f : R k) : AdjoinRoot.mk (φ k) (rep k f) = f",
+  "reference_proof_lines": 2
+ },
+ {
+  "id": "Tower.hN",
+  "file": "Tower.hN",
+  "module": "FnDsaVerif.Tower",
+  "name": "hN",
+  "difficulty": "easy",
+  "mathlib_areas": [],
+  "statement": "theorem hN (k : ℕ) (f : R (k + 1)) : ι k (N k f) = f * σ k f",
+  "reference_proof_lines": 2
+ },
+ {
+  "id": "Tower.N_mk",
+  "file": "Tower.N_mk",
+  "module": "FnDsaVerif.Tower",
+  "name": "N_mk",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Algebra.Polynomial",
+   "Algebra.Ring.Hom",
+   "RingTheory.AdjoinRoot",
+   "Tactic (ring/linear_combination)"
+  ],
+  "statement": "theorem N_mk (k : ℕ) (p : ℤ[X]) : N k (AdjoinRoot.mk (φ (k + 1)) p) = AdjoinRoot.mk (φ k) (normPoly p)",
+  "reference_proof_lines": 12
+ },
+ {
+  "id": "Tower.x_zero",
+  "file": "Tower.x_zero",
+  "module": "FnDsaVerif.Tower",
+  "name": "x_zero",
+  "difficulty": "easy",
+  "mathlib_areas": [],
+  "statement": "theorem x_zero : x 0 = -1",
+  "reference_proof_lines": 1
+ },
+ {
+  "id": "Tower.R0Equiv_x",
+  "file": "Tower.R0Equiv_x",
+  "module": "FnDsaVerif.Tower",
+  "name": "R0Equiv_x",
+  "difficulty": "easy",
+  "mathlib_areas": [
+   "Algebra.Algebra.Hom",
+   "RingTheory.AdjoinRoot"
+  ],
+  "statement": "theorem R0Equiv_x : R0Equiv (x 0) = -1",
+  "reference_proof_lines": 2
+ },
+ {
+  "id": "Concrete.baseSolver_isSome_iff",
+  "file": "Concrete.baseSolver_isSome_iff",
+  "module": "FnDsaVerif.Concrete",
+  "name": "baseSolver_isSome_iff",
+  "difficulty": "medium",
+  "mathlib_areas": [
+   "Data.Int.GCD",
+   "Data.Option"
+  ],
+  "statement": "theorem baseSolver_isSome_iff (q : ℤ) (f g : R 0) : (baseSolver q f g).isSome ↔ Int.gcd (R0Equiv f) (R0Equiv g) = 1",
+  "reference_proof_lines": 3
+ },
+ {
+  "id": "Concrete.baseSolver_correct",
+  "file": "Concrete.baseSolver_correct",
+  "module": "FnDsaVerif.Concrete",
+  "name": "baseSolver_correct",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Algebra.Ring.Hom",
+   "Data.Int.GCD",
+   "Data.Option",
+   "Tactic (ring/linear_combination)"
+  ],
+  "statement": "theorem baseSolver_correct (q : ℤ) : ∀ f g F G, baseSolver q f g = some (F, G) → NtruEq q f g F G",
+  "reference_proof_lines": 13
+ },
+ {
+  "id": "Concrete.falconSolve_correct",
+  "file": "Concrete.falconSolve_correct",
+  "module": "FnDsaVerif.Concrete",
+  "name": "falconSolve_correct",
+  "difficulty": "easy",
+  "mathlib_areas": [],
+  "statement": "theorem falconSolve_correct (q : ℤ) (red : ∀ k, R k → R k → R k → R k → R k) (n : ℕ) (f g F G : R n) (h : falconSolve q red n f g = some (F, G)) : f * G - g * F = (q : R n)",
+  "reference_proof_lines": 2
+ },
+ {
+  "id": "Concrete.solve_isSome_iff",
+  "file": "Concrete.solve_isSome_iff",
+  "module": "FnDsaVerif.Concrete",
+  "name": "solve_isSome_iff",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Data.Option"
+  ],
+  "statement": "theorem solve_isSome_iff (base : R 0 → R 0 → Option (R 0 × R 0)) (red : ∀ k, R k → R k → R k → R k → R k) : ∀ (n : ℕ) (f g : R n), (solve R level base red n f g).isSome ↔ (base (normDown n f) (normDown n g)).isSome",
+  "reference_proof_lines": 9
+ },
+ {
+  "id": "Concrete.falconSolve_isSome_iff",
+  "file": "Concrete.falconSolve_isSome_iff",
+  "module": "FnDsaVerif.Concrete",
+  "name": "falconSolve_isSome_iff",
+  "difficulty": "medium",
+  "mathlib_areas": [
+   "Data.Int.GCD",
+   "Data.Option"
+  ],
+  "statement": "theorem falconSolve_isSome_iff (q : ℤ) (red : ∀ k, R k → R k → R k → R k → R k) (n : ℕ) (f g : R n) : (falconSolve q red n f g).isSome ↔ Int.gcd (bottom n f) (bottom n g) = 1",
+  "reference_proof_lines": 3
+ },
+ {
+  "id": "Concrete.falconSolve_exists",
+  "file": "Concrete.falconSolve_exists",
+  "module": "FnDsaVerif.Concrete",
+  "name": "falconSolve_exists",
+  "difficulty": "medium",
+  "mathlib_areas": [
+   "Data.Int.GCD",
+   "Data.Option"
+  ],
+  "statement": "theorem falconSolve_exists (q : ℤ) (red : ∀ k, R k → R k → R k → R k → R k) (n : ℕ) (f g : R n) (hgcd : Int.gcd (bottom n f) (bottom n g) = 1) : ∃ F G, falconSolve q red n f g = some (F, G) ∧ f * G - g * F = (q : R n)",
+  "reference_proof_lines": 4
+ },
+ {
+  "id": "Coeffs.length_add",
+  "file": "Coeffs.length_add",
+  "module": "FnDsaVerif.Coeffs",
+  "name": "length_add",
+  "difficulty": "easy",
+  "mathlib_areas": [
+   "Data.List"
+  ],
+  "statement": "@[simp] theorem length_add (l l' : List ℤ) : (add l l').length = min l.length l'.length",
+  "reference_proof_lines": 2
+ },
+ {
+  "id": "Coeffs.length_sub",
+  "file": "Coeffs.length_sub",
+  "module": "FnDsaVerif.Coeffs",
+  "name": "length_sub",
+  "difficulty": "easy",
+  "mathlib_areas": [
+   "Data.List"
+  ],
+  "statement": "@[simp] theorem length_sub (l l' : List ℤ) : (sub l l').length = min l.length l'.length",
+  "reference_proof_lines": 2
+ },
+ {
+  "id": "Coeffs.length_smul",
+  "file": "Coeffs.length_smul",
+  "module": "FnDsaVerif.Coeffs",
+  "name": "length_smul",
+  "difficulty": "easy",
+  "mathlib_areas": [
+   "Data.List"
+  ],
+  "statement": "@[simp] theorem length_smul (c : ℤ) (l : List ℤ) : (smul c l).length = l.length",
+  "reference_proof_lines": 2
+ },
+ {
+  "id": "Coeffs.length_mulX",
+  "file": "Coeffs.length_mulX",
+  "module": "FnDsaVerif.Coeffs",
+  "name": "length_mulX",
+  "difficulty": "medium",
+  "mathlib_areas": [
+   "Data.List"
+  ],
+  "statement": "@[simp] theorem length_mulX (l : List ℤ) : (mulX l).length = l.length",
+  "reference_proof_lines": 8
+ },
+ {
+  "id": "Coeffs.length_mul",
+  "file": "Coeffs.length_mul",
+  "module": "FnDsaVerif.Coeffs",
+  "name": "length_mul",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Data.List"
+  ],
+  "statement": "@[simp] theorem length_mul (a b : List ℤ) : (mul a b).length = b.length",
+  "reference_proof_lines": 4
+ },
+ {
+  "id": "Coeffs.toR_append",
+  "file": "Coeffs.toR_append",
+  "module": "FnDsaVerif.Coeffs",
+  "name": "toR_append",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Data.List",
+   "Tactic (ring/linear_combination)"
+  ],
+  "statement": "theorem toR_append (n : ℕ) (l l' : List ℤ) : toR n (l ++ l') = toR n l + x n ^ l.length * toR n l'",
+  "reference_proof_lines": 4
+ },
+ {
+  "id": "Coeffs.toR_add",
+  "file": "Coeffs.toR_add",
+  "module": "FnDsaVerif.Coeffs",
+  "name": "toR_add",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Data.List",
+   "Data.Nat (arithmetic)",
+   "Tactic (ring/linear_combination)"
+  ],
+  "statement": "theorem toR_add (n : ℕ) : ∀ (l l' : List ℤ), l.length = l'.length → toR n (add l l') = toR n l + toR n l'",
+  "reference_proof_lines": 6
+ },
+ {
+  "id": "Coeffs.toR_sub",
+  "file": "Coeffs.toR_sub",
+  "module": "FnDsaVerif.Coeffs",
+  "name": "toR_sub",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Data.List",
+   "Data.Nat (arithmetic)",
+   "Tactic (ring/linear_combination)"
+  ],
+  "statement": "theorem toR_sub (n : ℕ) : ∀ (l l' : List ℤ), l.length = l'.length → toR n (sub l l') = toR n l - toR n l'",
+  "reference_proof_lines": 6
+ },
+ {
+  "id": "Coeffs.toR_smul",
+  "file": "Coeffs.toR_smul",
+  "module": "FnDsaVerif.Coeffs",
+  "name": "toR_smul",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Data.List",
+   "Tactic (ring/linear_combination)"
+  ],
+  "statement": "theorem toR_smul (n : ℕ) (c : ℤ) : ∀ l : List ℤ, toR n (smul c l) = c * toR n l",
+  "reference_proof_lines": 5
+ },
+ {
+  "id": "Coeffs.toR_replicate_zero",
+  "file": "Coeffs.toR_replicate_zero",
+  "module": "FnDsaVerif.Coeffs",
+  "name": "toR_replicate_zero",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Data.List"
+  ],
+  "statement": "theorem toR_replicate_zero (n m : ℕ) : toR n (List.replicate m 0) = 0",
+  "reference_proof_lines": 4
+ },
+ {
+  "id": "Coeffs.toR_mulX",
+  "file": "Coeffs.toR_mulX",
+  "module": "FnDsaVerif.Coeffs",
+  "name": "toR_mulX",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Data.List",
+   "Data.Nat (arithmetic)",
+   "Tactic (ring/linear_combination)"
+  ],
+  "statement": "theorem toR_mulX (n : ℕ) (l : List ℤ) (hl : l.length = 2 ^ n) : toR n (mulX l) = x n * toR n l",
+  "reference_proof_lines": 17
+ },
+ {
+  "id": "Coeffs.toR_mul",
+  "file": "Coeffs.toR_mul",
+  "module": "FnDsaVerif.Coeffs",
+  "name": "toR_mul",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Data.List",
+   "Tactic (ring/linear_combination)"
+  ],
+  "statement": "theorem toR_mul (n : ℕ) (b : List ℤ) (hb : b.length = 2 ^ n) : ∀ a : List ℤ, toR n (mul a b) = toR n a * toR n b",
+  "reference_proof_lines": 5
+ },
+ {
+  "id": "Coeffs.toR_const",
+  "file": "Coeffs.toR_const",
+  "module": "FnDsaVerif.Coeffs",
+  "name": "toR_const",
+  "difficulty": "easy",
+  "mathlib_areas": [],
+  "statement": "theorem toR_const (n N : ℕ) (c : ℤ) : toR n (const N c) = c",
+  "reference_proof_lines": 2
+ },
+ {
+  "id": "Coeffs.checkNtru_sound",
+  "file": "Coeffs.checkNtru_sound",
+  "module": "FnDsaVerif.Coeffs",
+  "name": "checkNtru_sound",
+  "difficulty": "medium",
+  "mathlib_areas": [
+   "Data.List"
+  ],
+  "statement": "theorem checkNtru_sound (n : ℕ) (q : ℤ) (f g F G : List ℤ) (h : checkNtru n q f g F G = true) : NtruEq q (toR n f) (toR n g) (toR n F) (toR n G)",
+  "reference_proof_lines": 5
+ },
+ {
+  "id": "Exec.length_evens_odds",
+  "file": "Exec.length_evens_odds",
+  "module": "FnDsaVerif.Exec",
+  "name": "length_evens_odds",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Data.List",
+   "Data.Nat (arithmetic)"
+  ],
+  "statement": "theorem length_evens_odds : ∀ l : List ℤ, (evens l).length = (l.length + 1) / 2 ∧ (odds l).length = l.length / 2",
+  "reference_proof_lines": 5
+ },
+ {
+  "id": "Exec.length_sigmaL",
+  "file": "Exec.length_sigmaL",
+  "module": "FnDsaVerif.Exec",
+  "name": "length_sigmaL",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Data.List"
+  ],
+  "statement": "@[simp] theorem length_sigmaL : ∀ l : List ℤ, (sigmaL l).length = l.length",
+  "reference_proof_lines": 2
+ },
+ {
+  "id": "Exec.length_evens_pow",
+  "file": "Exec.length_evens_pow",
+  "module": "FnDsaVerif.Exec",
+  "name": "length_evens_pow",
+  "difficulty": "easy",
+  "mathlib_areas": [
+   "Data.List",
+   "Data.Nat (arithmetic)"
+  ],
+  "statement": "theorem length_evens_pow (n : ℕ) (l : List ℤ) (h : l.length = 2 ^ (n + 1)) : (evens l).length = 2 ^ n",
+  "reference_proof_lines": 2
+ },
+ {
+  "id": "Exec.length_odds_pow",
+  "file": "Exec.length_odds_pow",
+  "module": "FnDsaVerif.Exec",
+  "name": "length_odds_pow",
+  "difficulty": "easy",
+  "mathlib_areas": [
+   "Data.List",
+   "Data.Nat (arithmetic)"
+  ],
+  "statement": "theorem length_odds_pow (n : ℕ) (l : List ℤ) (h : l.length = 2 ^ (n + 1)) : (odds l).length = 2 ^ n",
+  "reference_proof_lines": 2
+ },
+ {
+  "id": "Exec.length_normL",
+  "file": "Exec.length_normL",
+  "module": "FnDsaVerif.Exec",
+  "name": "length_normL",
+  "difficulty": "easy",
+  "mathlib_areas": [
+   "Data.List"
+  ],
+  "statement": "theorem length_normL (n : ℕ) (l : List ℤ) (h : l.length = 2 ^ (n + 1)) : (normL l).length = 2 ^ n",
+  "reference_proof_lines": 2
+ },
+ {
+  "id": "Exec.toR_eq_mk",
+  "file": "Exec.toR_eq_mk",
+  "module": "FnDsaVerif.Exec",
+  "name": "toR_eq_mk",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Algebra.Ring.Hom",
+   "Data.List",
+   "RingTheory.AdjoinRoot"
+  ],
+  "statement": "theorem toR_eq_mk (n : ℕ) : ∀ l : List ℤ, toR n l = AdjoinRoot.mk (φ n) (P l)",
+  "reference_proof_lines": 3
+ },
+ {
+  "id": "Exec.P_decomp",
+  "file": "Exec.P_decomp",
+  "module": "FnDsaVerif.Exec",
+  "name": "P_decomp",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Algebra.Polynomial",
+   "Algebra.Ring.Hom",
+   "Data.List",
+   "Tactic (ring/linear_combination)"
+  ],
+  "statement": "theorem P_decomp : ∀ l : List ℤ, P l = expand ℤ 2 (P (evens l)) + X * expand ℤ 2 (P (odds l))",
+  "reference_proof_lines": 5
+ },
+ {
+  "id": "Exec.ev_P",
+  "file": "Exec.ev_P",
+  "module": "FnDsaVerif.Exec",
+  "name": "ev_P",
+  "difficulty": "easy",
+  "mathlib_areas": [
+   "Data.List"
+  ],
+  "statement": "theorem ev_P (l : List ℤ) : ev (P l) = P (evens l)",
+  "reference_proof_lines": 1
+ },
+ {
+  "id": "Exec.od_P",
+  "file": "Exec.od_P",
+  "module": "FnDsaVerif.Exec",
+  "name": "od_P",
+  "difficulty": "easy",
+  "mathlib_areas": [
+   "Data.List"
+  ],
+  "statement": "theorem od_P (l : List ℤ) : od (P l) = P (odds l)",
+  "reference_proof_lines": 1
+ },
+ {
+  "id": "Exec.toR_normL",
+  "file": "Exec.toR_normL",
+  "module": "FnDsaVerif.Exec",
+  "name": "toR_normL",
+  "difficulty": "medium",
+  "mathlib_areas": [
+   "Algebra.Ring.Hom",
+   "Data.List",
+   "RingTheory.AdjoinRoot",
+   "Tactic (ring/linear_combination)"
+  ],
+  "statement": "theorem toR_normL (n : ℕ) (l : List ℤ) (h : l.length = 2 ^ (n + 1)) : toR n (normL l) = N n (toR (n + 1) l)",
+  "reference_proof_lines": 8
+ },
+ {
+  "id": "Exec.toR_iotaL",
+  "file": "Exec.toR_iotaL",
+  "module": "FnDsaVerif.Exec",
+  "name": "toR_iotaL",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Algebra.Ring.Hom",
+   "Data.List",
+   "Tactic (ring/linear_combination)"
+  ],
+  "statement": "theorem toR_iotaL (n : ℕ) : ∀ l : List ℤ, toR (n + 1) (iotaL l) = ι n (toR n l)",
+  "reference_proof_lines": 4
+ },
+ {
+  "id": "Exec.toR_neg",
+  "file": "Exec.toR_neg",
+  "module": "FnDsaVerif.Exec",
+  "name": "toR_neg",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Data.List",
+   "Tactic (ring/linear_combination)"
+  ],
+  "statement": "theorem toR_neg (n : ℕ) : ∀ l : List ℤ, toR n (l.map (- ·)) = -toR n l",
+  "reference_proof_lines": 3
+ },
+ {
+  "id": "Exec.toR_sigmaL",
+  "file": "Exec.toR_sigmaL",
+  "module": "FnDsaVerif.Exec",
+  "name": "toR_sigmaL",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Algebra.Ring.Hom",
+   "Data.List",
+   "Tactic (ring/linear_combination)"
+  ],
+  "statement": "theorem toR_sigmaL (n : ℕ) : ∀ l : List ℤ, toR (n + 1) (sigmaL l) = σ n (toR (n + 1) l)",
+  "reference_proof_lines": 4
+ },
+ {
+  "id": "Exec.baseL_correct",
+  "file": "Exec.baseL_correct",
+  "module": "FnDsaVerif.Exec",
+  "name": "baseL_correct",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Algebra.Ring.Hom",
+   "Data.Int.GCD",
+   "Data.List",
+   "Data.Option"
+  ],
+  "statement": "theorem baseL_correct (q : ℤ) (f g F G : List ℤ) (h : baseL q f g = some (F, G)) : NtruEq q (toR 0 f) (toR 0 g) (toR 0 F) (toR 0 G)",
+  "reference_proof_lines": 12
+ },
+ {
+  "id": "Exec.solveL_correct",
+  "file": "Exec.solveL_correct",
+  "module": "FnDsaVerif.Exec",
+  "name": "solveL_correct",
+  "difficulty": "hard",
+  "mathlib_areas": [
+   "Data.List",
+   "Data.Option"
+  ],
+  "statement": "theorem solveL_correct (q : ℤ) (red : List ℤ → List ℤ → List ℤ → List ℤ → List ℤ) : ∀ (n : ℕ) (f g F G : List ℤ), f.length = 2 ^ n → g.length = 2 ^ n → solveL q red n f g = some (F, G) → NtruEq q (toR n f) (toR n g) (toR n F) (toR n G)",
+  "reference_proof_lines": 22
+ }
+]

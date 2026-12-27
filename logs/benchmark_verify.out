@@ -1,0 +1,19 @@
+60 tasks
+NTRUSolve.reduce_preserves: task ok, solution ok
+NTRUSolve.base_case: task ok, solution ok
+NTRUSolve.lift_preserves: task ok, solution ok
+NTRUSolve.solve_correct: task ok, solution ok
+Tower.x_pow: task ok, solution ok
+Tower.expand_φ: task ok, solution ok
+Tower.ιA_x: task ok, solution ok
+Tower.σA_x: task ok, solution ok
+Tower.ι_apply: task ok, solution ok
+Tower.σ_apply: task ok, solution ok
+Tower.ι_x: task ok, solution ok
+Tower.σ_x: task ok, solution ok
+Tower.σ_ι: task ok, solution ok
+Tower.σ_σ: task ok, solution ok
+Tower.decomp: task ok, solution ok
+Tower.ev_decomp: task ok, solution ok
+Tower.od_decomp: task ok, solution ok
+Tower.mk_expand: task ok, solution ok

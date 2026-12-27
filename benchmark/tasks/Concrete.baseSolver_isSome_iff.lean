@@ -1,0 +1,36 @@
+/-
+  T3. The concrete corollary: `solve_correct` instantiated with Falcon's tower
+  `R k = ℤ[X]/(X^(2^k)+1)` (from `Tower.lean`) and the extended-gcd base solver.
+
+  * `falconSolve_correct` : every output `(F, G)` satisfies `f*G - g*F = q` in
+    `ℤ[X]/(X^(2^n)+1)`, whatever the Babai multipliers `red` are;
+  * `falconSolve_isSome_iff` : the solver succeeds iff
+    `gcd (N…N f) (N…N g) = 1` at level 0;
+  * `falconSolve_exists` : under that gcd condition a solution is returned.
+-/
+import FnDsaVerif.Tower
+
+namespace FnDsa.Tower
+
+/-- The iterated field norm `N ∘ … ∘ N : R n → R 0`. -/
+noncomputable def normDown : (n : ℕ) → R n → R 0
+  | 0, f => f
+  | n + 1, f => normDown n (N n f)
+
+/-- The integer at the bottom of the tower, `R0Equiv (N…N f)`. -/
+noncomputable def bottom (n : ℕ) (f : R n) : ℤ := R0Equiv (normDown n f)
+
+/-- The base solver over `R 0 ≅ ℤ`: if `gcd a b = 1` with Bézout `a·u + b·v = 1`
+(`u = Int.gcdA a b`, `v = Int.gcdB a b`), return `(F, G) = (-q v, q u)`. -/
+noncomputable def baseSolver (q : ℤ) (f g : R 0) : Option (R 0 × R 0) :=
+  if Int.gcd (R0Equiv f) (R0Equiv g) = 1 then
+    some (((-q * Int.gcdB (R0Equiv f) (R0Equiv g) : ℤ) : R 0),
+          ((q * Int.gcdA (R0Equiv f) (R0Equiv g) : ℤ) : R 0))
+  else none
+
+/-- The base solver succeeds exactly when the gcd is `1`. -/
+theorem baseSolver_isSome_iff (q : ℤ) (f g : R 0) :
+    (baseSolver q f g).isSome ↔ Int.gcd (R0Equiv f) (R0Equiv g) = 1 := by
+  sorry
+
+end FnDsa.Tower

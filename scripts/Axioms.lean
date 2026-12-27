@@ -21,3 +21,7 @@ import FnDsaVerif
 #print axioms FnDsa.Coeffs.toR_sigmaL
 #print axioms FnDsa.Coeffs.solveL_correct
 #print axioms FnDsa.VCVioLink.vcvio_output_sound
+#print axioms FnDsa.Mitaka.mitakaKeyGenCore_correct
+#print axioms FnDsa.Mitaka.mitakaKeyGenCore_isSome_iff
+#print axioms FnDsa.Mitaka.mitakaKeyGenCoreL_correct
+#print axioms FnDsa.SizeBound.gramSchmidtIdentity_holds
