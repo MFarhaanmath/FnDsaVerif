@@ -62,3 +62,4 @@
 {"task":"T7","lemma":"mitakaKeyGenCore_correct","outcome":"success","error_type":null,"reused_project":["falconSolve_correct"]}
 {"task":"T7","lemma":"mitakaKeyGenCore_isSome_iff","outcome":"success","error_type":null,"reused_project":["falconSolve_isSome_iff"]}
 {"task":"T7","lemma":"mitakaKeyGenCoreL_correct","outcome":"success","error_type":null,"reused_project":["solveL_correct"]}
+{"task":"T6","lemma":"benchmark export (60 tasks)","outcome":"success","error_type":null,"note":"60/60 tasks+solutions verified; first verify run crashed on cp1252 console encoding"}
