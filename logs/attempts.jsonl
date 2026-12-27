@@ -1,0 +1,17 @@
+{"task":"T0","lemma":"lake build (existing NTRUSolve)","outcome":"success","error_type":null,"reused_mathlib":[]}
+{"task":"T2","lemma":"x_pow","outcome":"success","error_type":null,"note":"first try; linter flagged unused simp args, trimmed","reused_mathlib":["AdjoinRoot.mk_self"]}
+{"task":"T2","lemma":"expand_φ","outcome":"success","error_type":null,"reused_mathlib":["Polynomial.expand_X"]}
+{"task":"T2","lemma":"ιA (well-definedness of X↦X²)","outcome":"success","error_type":null,"reused_mathlib":["AdjoinRoot.liftAlgHom"]}
+{"task":"T2","lemma":"σA (well-definedness of X↦-X)","outcome":"success","error_type":null,"reused_mathlib":["AdjoinRoot.liftAlgHom","Even.neg_pow","Nat.even_pow"]}
+{"task":"T2","lemma":"σ_ι","outcome":"success","error_type":null,"reused_mathlib":["AdjoinRoot.algHom_ext"]}
+{"task":"T2","lemma":"σ_σ","outcome":"success","error_type":null,"reused_mathlib":["AdjoinRoot.algHom_ext"]}
+{"task":"T2","lemma":"decomp","outcome":"success","error_type":null,"reused_mathlib":["Polynomial.coeff_expand","Polynomial.coeff_contract","Polynomial.coeff_divX","Polynomial.coeff_X_mul"]}
+{"task":"T2","lemma":"ev_decomp","outcome":"success","error_type":null,"note":"if_pos/if_neg deprecated -> ite_eq_left/right","reused_mathlib":["Polynomial.coeff_contract","Polynomial.coeff_expand"]}
+{"task":"T2","lemma":"od_decomp","outcome":"success","error_type":null,"reused_mathlib":["Polynomial.coeff_contract","Polynomial.coeff_divX"]}
+{"task":"T2","lemma":"mk_expand","outcome":"success","error_type":null,"reused_mathlib":["AdjoinRoot.aeval_eq","Polynomial.expand_aeval","Polynomial.aeval_algHom_apply"]}
+{"task":"T2","lemma":"mk_decomp","outcome":"success","error_type":null,"reused_mathlib":["AdjoinRoot.mk_X"]}
+{"task":"T2","lemma":"ι_mk_normPoly","outcome":"success","error_type":null,"reused_mathlib":[]}
+{"task":"T2","lemma":"hN","outcome":"success","error_type":null,"reused_mathlib":["AdjoinRoot.mk_surjective"]}
+{"task":"T2","lemma":"N_mk","outcome":"success","error_type":null,"reused_mathlib":["AdjoinRoot.mk_eq_mk"]}
+{"task":"T2","lemma":"R0Equiv","outcome":"success","error_type":null,"reused_mathlib":["AlgEquiv.ofAlgHom","AdjoinRoot.algHom_ext"]}
+{"task":"T2","lemma":"R0Equiv_x","outcome":"success","error_type":null,"reused_mathlib":[]}

@@ -34,7 +34,7 @@ noncomputable abbrev x (k : ℕ) : R k := AdjoinRoot.root (φ k)
 
 theorem x_pow (k : ℕ) : x k ^ (2 ^ k) = -1 := by
   have h := AdjoinRoot.mk_self (f := φ k)
-  simp only [φ, map_add, map_pow, AdjoinRoot.mk_X, map_one] at h
+  simp only [φ] at h
   exact eq_neg_of_add_eq_zero_left h
 
 theorem expand_φ (k : ℕ) : expand ℤ 2 (φ k) = φ (k + 1) := by
@@ -110,18 +110,18 @@ theorem decomp (p : ℤ[X]) : p = expand ℤ 2 (ev p) + X * expand ℤ 2 (od p) 
 theorem ev_decomp (a b : ℤ[X]) : ev (expand ℤ 2 a + X * expand ℤ 2 b) = a := by
   ext n
   rw [ev, coeff_contract two_ne_zero, coeff_add, coeff_expand two_pos,
-    if_pos (dvd_mul_left 2 n), Nat.mul_div_cancel n two_pos]
+    ite_eq_left (dvd_mul_left 2 n), Nat.mul_div_cancel n two_pos]
   rcases n with _ | n
   · simp
   · rw [show (n + 1) * 2 = (2 * n + 1) + 1 by ring, coeff_X_mul, coeff_expand two_pos,
-      if_neg (by omega), add_zero]
+      ite_eq_right (by omega), add_zero]
 
 /-- The splitting is unique: the odd part of `a(X²) + X·b(X²)` is `b`. -/
 theorem od_decomp (a b : ℤ[X]) : od (expand ℤ 2 a + X * expand ℤ 2 b) = b := by
   ext n
   rw [od, coeff_contract two_ne_zero, coeff_divX, coeff_add, coeff_X_mul,
-    coeff_expand two_pos, coeff_expand two_pos, if_neg (by omega),
-    if_pos (dvd_mul_left 2 n), Nat.mul_div_cancel n two_pos, zero_add]
+    coeff_expand two_pos, coeff_expand two_pos, ite_eq_right (by omega),
+    ite_eq_left (dvd_mul_left 2 n), Nat.mul_div_cancel n two_pos, zero_add]
 
 /-- The norm formula on polynomials: `a² - X·b²`. -/
 noncomputable def normPoly (p : ℤ[X]) : ℤ[X] := ev p ^ 2 - X * od p ^ 2
