@@ -1,0 +1,9 @@
+# logn = 2: 9 VCVio outputs certified
+# logn = 3: 7 VCVio outputs certified
+# logn = 4: 6 VCVio outputs certified
+# logn = 5: 11 VCVio outputs certified
+# logn = 6: 11 VCVio outputs certified
+# logn = 7: 10 VCVio outputs certified
+# logn = 8: 8 VCVio outputs certified
+# logn = 10: 5 VCVio outputs certified
+# VCVio outputs certified by checkNtru: 67/67

@@ -1,7 +1,9 @@
 == lake build
-⚠ [1660/1736] Replayed FnDsaVerif.NTRUSolve
-⚠ [3969/3979] Replayed FnDsaVerif.Tower
-Build completed successfully (3979 jobs).
+⚠ [1662/1692] Replayed FnDsaVerif.NTRUSolve
+⚠ [3969/3981] Replayed FnDsaVerif.Tower
+✔ [3977/3981] Built FnDsaVerif.VCVioLink (4.0s)
+✔ [3979/3981] Built FnDsaVerif (3.1s)
+Build completed successfully (3981 jobs).
 == forbidden tokens
 none
 == axioms
@@ -26,6 +28,7 @@ none
 'FnDsa.Coeffs.toR_iotaL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FnDsa.Coeffs.toR_sigmaL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FnDsa.Coeffs.solveL_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.VCVioLink.vcvio_output_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 == executable tests (T4)
 # n = 2: 20 solved, 20 pass checkNtru, 31 random pairs tried
 # n = 4: 20 solved, 20 pass checkNtru, 26 random pairs tried
@@ -36,4 +39,15 @@ n= 4: 20 cases | stream ok | resultant 20/20 | fG-gF=q 20/20 | same (F,G) 20/20
 n= 8: 20 cases | stream ok | resultant 20/20 | fG-gF=q 20/20 | same (F,G) 20/20
 n=16: 20 cases | stream ok | resultant 20/20 | fG-gF=q 20/20 | same (F,G) 20/20
 ALL OK
+== VCVio outputs (link)
+# logn = 2: 9 VCVio outputs certified
+# logn = 3: 7 VCVio outputs certified
+# logn = 4: 6 VCVio outputs certified
+# logn = 5: 11 VCVio outputs certified
+# logn = 6: 11 VCVio outputs certified
+# logn = 7: 10 VCVio outputs certified
+# logn = 8: 8 VCVio outputs certified
+# logn = 10: 5 VCVio outputs certified
+# VCVio outputs certified by checkNtru: 67/67
+sympy: 67/67 VCVio outputs satisfy fG - gF = q with |F|,|G| <= 127
 == status: 0

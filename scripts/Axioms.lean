@@ -20,3 +20,4 @@ import FnDsaVerif
 #print axioms FnDsa.Coeffs.toR_iotaL
 #print axioms FnDsa.Coeffs.toR_sigmaL
 #print axioms FnDsa.Coeffs.solveL_correct
+#print axioms FnDsa.VCVioLink.vcvio_output_sound

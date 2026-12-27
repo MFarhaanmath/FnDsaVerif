@@ -48,3 +48,7 @@
 {"task":"T4","lemma":"baseL_correct","outcome":"success","error_type":null,"reused_project":["baseSolver_correct"]}
 {"task":"T4","lemma":"solveL_correct","outcome":"success","error_type":null,"reused_project":["lift_preserves","reduce_preserves","level","toR_normL"]}
 {"task":"T4","lemma":"#eval tests n=2,4,8,16 x20","outcome":"success","error_type":null,"note":"80/80 pass checkNtru; python reference 80/80 identical (F,G), resultants match"}
+{"task":"link","lemma":"vcvio_output_sound","outcome":"success","error_type":null,"reused_project":["checkNtru_sound"]}
+{"task":"link","lemma":"VCVio harness RunSolver.lean","outcome":"failure","error_type":"bad-plan","note":"`main` name reserved for IO entry; sampler width off by 2x (sigma ~90) -> solver rejected"}
+{"task":"link","lemma":"VCVio outputs as Lean literals","outcome":"failure","error_type":"tactic-failure","note":"maxRecDepth on 1024-element list literals; switched to runtime JSON loading"}
+{"task":"link","lemma":"VCVio outputs certified by checkNtru","outcome":"success","error_type":null,"note":"67/67 logn 2..10; sympy 67/67"}
