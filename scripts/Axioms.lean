@@ -9,3 +9,8 @@ import FnDsaVerif
 #print axioms FnDsa.Tower.R0Equiv
 #print axioms FnDsa.Tower.σ_ι
 #print axioms FnDsa.Tower.σ_σ
+#print axioms FnDsa.Tower.baseSolver_correct
+#print axioms FnDsa.Tower.baseSolver_isSome_iff
+#print axioms FnDsa.Tower.falconSolve_correct
+#print axioms FnDsa.Tower.falconSolve_isSome_iff
+#print axioms FnDsa.Tower.falconSolve_exists

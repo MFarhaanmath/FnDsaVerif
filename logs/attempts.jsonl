@@ -15,3 +15,9 @@
 {"task":"T2","lemma":"N_mk","outcome":"success","error_type":null,"reused_mathlib":["AdjoinRoot.mk_eq_mk"]}
 {"task":"T2","lemma":"R0Equiv","outcome":"success","error_type":null,"reused_mathlib":["AlgEquiv.ofAlgHom","AdjoinRoot.algHom_ext"]}
 {"task":"T2","lemma":"R0Equiv_x","outcome":"success","error_type":null,"reused_mathlib":[]}
+{"task":"T3","lemma":"baseSolver_isSome_iff","outcome":"success","error_type":null,"reused_mathlib":[]}
+{"task":"T3","lemma":"baseSolver_correct","outcome":"success","error_type":null,"reused_mathlib":["Int.gcd_eq_gcd_ab","AlgEquiv.injective"]}
+{"task":"T3","lemma":"falconSolve_correct","outcome":"success","error_type":null,"reused_mathlib":[],"reused_project":["solve_correct"]}
+{"task":"T3","lemma":"solve_isSome_iff","outcome":"success","error_type":null,"reused_mathlib":[]}
+{"task":"T3","lemma":"falconSolve_isSome_iff","outcome":"success","error_type":null,"reused_mathlib":[]}
+{"task":"T3","lemma":"falconSolve_exists","outcome":"success","error_type":null,"reused_mathlib":["Option.isSome_iff_exists"]}
