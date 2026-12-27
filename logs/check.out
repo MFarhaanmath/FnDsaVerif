@@ -1,0 +1,39 @@
+== lake build
+⚠ [1660/1736] Replayed FnDsaVerif.NTRUSolve
+⚠ [3969/3979] Replayed FnDsaVerif.Tower
+Build completed successfully (3979 jobs).
+== forbidden tokens
+none
+== axioms
+'FnDsa.reduce_preserves' depends on axioms: [propext, Quot.sound]
+'FnDsa.base_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.lift_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Tower.hN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Tower.N_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Tower.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Tower.R0Equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Tower.σ_ι' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Tower.σ_σ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Tower.baseSolver_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Tower.baseSolver_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Tower.falconSolve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Tower.falconSolve_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Tower.falconSolve_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Coeffs.toR_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Coeffs.checkNtru_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Coeffs.toR_normL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Coeffs.toR_iotaL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Coeffs.toR_sigmaL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FnDsa.Coeffs.solveL_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+== executable tests (T4)
+# n = 2: 20 solved, 20 pass checkNtru, 31 random pairs tried
+# n = 4: 20 solved, 20 pass checkNtru, 26 random pairs tried
+# n = 8: 20 solved, 20 pass checkNtru, 29 random pairs tried
+# n = 16: 20 solved, 20 pass checkNtru, 31 random pairs tried
+n= 2: 20 cases | stream ok | resultant 20/20 | fG-gF=q 20/20 | same (F,G) 20/20
+n= 4: 20 cases | stream ok | resultant 20/20 | fG-gF=q 20/20 | same (F,G) 20/20
+n= 8: 20 cases | stream ok | resultant 20/20 | fG-gF=q 20/20 | same (F,G) 20/20
+n=16: 20 cases | stream ok | resultant 20/20 | fG-gF=q 20/20 | same (F,G) 20/20
+ALL OK
+== status: 0

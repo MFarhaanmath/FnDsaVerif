@@ -21,3 +21,30 @@
 {"task":"T3","lemma":"solve_isSome_iff","outcome":"success","error_type":null,"reused_mathlib":[]}
 {"task":"T3","lemma":"falconSolve_isSome_iff","outcome":"success","error_type":null,"reused_mathlib":[]}
 {"task":"T3","lemma":"falconSolve_exists","outcome":"success","error_type":null,"reused_mathlib":["Option.isSome_iff_exists"]}
+{"task":"link","lemma":"length_mulX","outcome":"failure","error_type":"tactic-failure","note":"getLast?/dropLast formulation; switched mulX to reverse-based definition"}
+{"task":"link","lemma":"toR_mulX","outcome":"failure","error_type":"bad-plan","note":"List.eq_nil_or_concat route did not elaborate; replaced by case split on l.reverse"}
+{"task":"link","lemma":"length_mulX","outcome":"success","error_type":null,"reused_mathlib":["List.reverse_eq_nil_iff"]}
+{"task":"link","lemma":"toR_mulX","outcome":"success","error_type":null,"reused_mathlib":["List.reverse_reverse","List.reverse_cons"],"reused_project":["x_pow"]}
+{"task":"link","lemma":"toR_append","outcome":"success","error_type":null,"reused_mathlib":[]}
+{"task":"link","lemma":"toR_add","outcome":"success","error_type":null,"reused_mathlib":[]}
+{"task":"link","lemma":"toR_sub","outcome":"success","error_type":null,"reused_mathlib":[]}
+{"task":"link","lemma":"toR_smul","outcome":"success","error_type":null,"reused_mathlib":[]}
+{"task":"link","lemma":"toR_replicate_zero","outcome":"success","error_type":null,"reused_mathlib":[]}
+{"task":"link","lemma":"toR_mul","outcome":"success","error_type":null,"reused_mathlib":[]}
+{"task":"link","lemma":"toR_const","outcome":"success","error_type":null,"reused_mathlib":[]}
+{"task":"link","lemma":"checkNtru_sound","outcome":"success","error_type":null,"reused_mathlib":[]}
+{"task":"T4","lemma":"length_evens_odds","outcome":"failure","error_type":"tactic-failure","note":"omega cannot split a conjunction with True"}
+{"task":"T4","lemma":"length_evens_odds","outcome":"success","error_type":null,"reused_mathlib":[]}
+{"task":"T4","lemma":"length_normL","outcome":"success","error_type":null,"reused_mathlib":[]}
+{"task":"T4","lemma":"toR_eq_mk","outcome":"success","error_type":null,"reused_mathlib":["AdjoinRoot.mk_C","AdjoinRoot.mk_X"]}
+{"task":"T4","lemma":"P_decomp","outcome":"success","error_type":null,"reused_mathlib":["Polynomial.expand_C","Polynomial.expand_X"]}
+{"task":"T4","lemma":"ev_P","outcome":"success","error_type":null,"reused_project":["ev_decomp"]}
+{"task":"T4","lemma":"od_P","outcome":"success","error_type":null,"reused_project":["od_decomp"]}
+{"task":"T4","lemma":"toR_normL","outcome":"success","error_type":null,"reused_project":["N_mk","toR_mul","toR_mulX","toR_sub"]}
+{"task":"T4","lemma":"toR_iotaL","outcome":"success","error_type":null,"reused_mathlib":["map_intCast"]}
+{"task":"T4","lemma":"toR_neg","outcome":"success","error_type":null,"reused_mathlib":[]}
+{"task":"T4","lemma":"toR_sigmaL","outcome":"success","error_type":null,"reused_mathlib":["map_intCast"]}
+{"task":"T4","lemma":"baseL_correct","outcome":"failure","error_type":"tactic-failure","note":"match on (f,g,h) left ite hidden; also metavariables in baseSolver_correct call"}
+{"task":"T4","lemma":"baseL_correct","outcome":"success","error_type":null,"reused_project":["baseSolver_correct"]}
+{"task":"T4","lemma":"solveL_correct","outcome":"success","error_type":null,"reused_project":["lift_preserves","reduce_preserves","level","toR_normL"]}
+{"task":"T4","lemma":"#eval tests n=2,4,8,16 x20","outcome":"success","error_type":null,"note":"80/80 pass checkNtru; python reference 80/80 identical (F,G), resultants match"}

@@ -14,3 +14,9 @@ import FnDsaVerif
 #print axioms FnDsa.Tower.falconSolve_correct
 #print axioms FnDsa.Tower.falconSolve_isSome_iff
 #print axioms FnDsa.Tower.falconSolve_exists
+#print axioms FnDsa.Coeffs.toR_mul
+#print axioms FnDsa.Coeffs.checkNtru_sound
+#print axioms FnDsa.Coeffs.toR_normL
+#print axioms FnDsa.Coeffs.toR_iotaL
+#print axioms FnDsa.Coeffs.toR_sigmaL
+#print axioms FnDsa.Coeffs.solveL_correct
