@@ -1,0 +1,16 @@
+wrote M1_sigma_sign
+wrote M2_norm_plus
+wrote M3_lift_no_sigma
+wrote M4_swap_FG
+wrote M5_k_only_F
+PROOF M1_sigma_sign: FAILS (1 errors; first in 'σA_x', line 67)
+PROOF M2_norm_plus: FAILS (1 errors; first in 'ι_mk_normPoly', line 148)
+PROOF M3_lift_no_sigma: FAILS (1 errors; first in 'solve_correct', line 117)
+PROOF M4_swap_FG: FAILS (1 errors; first in 'solve_correct', line 117)
+PROOF M5_k_only_F: FAILS (1 errors; first in 'solve_correct', line 117)
+EXEC M0_original k=0: 0/81 outputs fail checkNtru | k=scalar: 0/81 fail
+EXEC M1_sigma_sign k=0: 80/81 outputs fail checkNtru | k=scalar: 80/81 fail
+EXEC M2_norm_plus k=0: 33/34 outputs fail checkNtru | k=scalar: 33/34 fail
+EXEC M3_lift_no_sigma k=0: 80/81 outputs fail checkNtru | k=scalar: 80/81 fail
+EXEC M4_swap_FG k=0: 81/81 outputs fail checkNtru | k=scalar: 81/81 fail
+EXEC M5_k_only_F k=0: 0/81 outputs fail checkNtru | k=scalar: 81/81 fail

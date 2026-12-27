@@ -62,10 +62,29 @@ def allCases : List (List Case × ℕ) := [1, 2, 3, 4].map fun logn => collect l
 #guard allCases.all fun (cs, _) => cs.length == 20
 #guard allCases.all fun (cs, _) => cs.all (·.ok)
 
+/-- Nonzero scalar reduction `k = round((⟨F,f⟩+⟨G,g⟩)/(⟨f,f⟩+⟨g,g⟩))`. With `k = 0` alone the
+planted bug "k applied only to F" (T5, M5) is invisible, so T4 also runs with this `k`. -/
+def redScalar (f g F G : List ℤ) : List ℤ :=
+  let dot (a b : List ℤ) : ℤ := (List.zipWith (· * ·) a b).sum
+  let den := dot f f + dot g g
+  if den == 0 then [] else [(2 * (dot F f + dot G g) + den) / (2 * den)]
+
+/-- Same pairs, solved with `redScalar`; all must pass `checkNtru`, and `k` must be nonzero
+somewhere (otherwise this run would add nothing). -/
+def scalarRun : List (Bool × Bool) := allCases.flatMap fun (cs, _) => cs.map fun c =>
+  match solveL q redScalar c.logn c.f c.g with
+  | none => (false, false)
+  | some (F, G) => (checkNtru c.logn q c.f c.g F G, (F, G) != (c.F, c.G))
+
+#guard scalarRun.length == 80
+#guard scalarRun.all (·.1)
+#guard scalarRun.any (·.2)
+
 #eval show IO Unit from do
   for (cs, tries) in allCases do
     let n := 2 ^ (cs.head?.map (·.logn) |>.getD 0)
     IO.println s!"# n = {n}: {cs.length} solved, {cs.filter (·.ok) |>.length} pass checkNtru, {tries} random pairs tried"
+  IO.println s!"# scalar reduction: {(scalarRun.filter (·.1)).length}/80 pass checkNtru, {(scalarRun.filter (·.2)).length} outputs changed by k"
   for (cs, _) in allCases do
     for c in cs do
       IO.println s!"\{\"logn\":{c.logn},\"f\":{showL c.f},\"g\":{showL c.g},\"F\":{showL c.F},\"G\":{showL c.G},\"resf\":{showL (bottomL c.logn c.f)},\"resg\":{showL (bottomL c.logn c.g)}}"

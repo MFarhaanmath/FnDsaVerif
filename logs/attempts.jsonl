@@ -52,3 +52,4 @@
 {"task":"link","lemma":"VCVio harness RunSolver.lean","outcome":"failure","error_type":"bad-plan","note":"`main` name reserved for IO entry; sampler width off by 2x (sigma ~90) -> solver rejected"}
 {"task":"link","lemma":"VCVio outputs as Lean literals","outcome":"failure","error_type":"tactic-failure","note":"maxRecDepth on 1024-element list literals; switched to runtime JSON loading"}
 {"task":"link","lemma":"VCVio outputs certified by checkNtru","outcome":"success","error_type":null,"note":"67/67 logn 2..10; sympy 67/67"}
+{"task":"T5","lemma":"mutants M1-M5","outcome":"success","error_type":null,"note":"all 5 caught by proof; M5 missed by k=0 tests, caught with scalar k; T4 extended"}

@@ -2,6 +2,7 @@
 # n = 4: 20 solved, 20 pass checkNtru, 26 random pairs tried
 # n = 8: 20 solved, 20 pass checkNtru, 29 random pairs tried
 # n = 16: 20 solved, 20 pass checkNtru, 31 random pairs tried
+# scalar reduction: 80/80 pass checkNtru, 80 outputs changed by k
 {"logn":1,"f":[-3,-1],"g":[-3,2],"F":[-110601,-73734],"G":[-147468,49156],"resf":[10],"resg":[13]}
 {"logn":1,"f":[1,-1],"g":[0,-1],"F":[0,-12289],"G":[0,0],"resf":[2],"resg":[1]}
 {"logn":1,"f":[1,2],"g":[-2,3],"F":[49156,73734],"G":[-61445,122890],"resf":[5],"resg":[13]}

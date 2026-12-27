@@ -1,8 +1,6 @@
 == lake build
-⚠ [1662/1692] Replayed FnDsaVerif.NTRUSolve
+⚠ [1806/2198] Replayed FnDsaVerif.NTRUSolve
 ⚠ [3969/3981] Replayed FnDsaVerif.Tower
-✔ [3977/3981] Built FnDsaVerif.VCVioLink (4.0s)
-✔ [3979/3981] Built FnDsaVerif (3.1s)
 Build completed successfully (3981 jobs).
 == forbidden tokens
 none
@@ -34,6 +32,7 @@ none
 # n = 4: 20 solved, 20 pass checkNtru, 26 random pairs tried
 # n = 8: 20 solved, 20 pass checkNtru, 29 random pairs tried
 # n = 16: 20 solved, 20 pass checkNtru, 31 random pairs tried
+# scalar reduction: 80/80 pass checkNtru, 80 outputs changed by k
 n= 2: 20 cases | stream ok | resultant 20/20 | fG-gF=q 20/20 | same (F,G) 20/20
 n= 4: 20 cases | stream ok | resultant 20/20 | fG-gF=q 20/20 | same (F,G) 20/20
 n= 8: 20 cases | stream ok | resultant 20/20 | fG-gF=q 20/20 | same (F,G) 20/20

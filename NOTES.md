@@ -68,3 +68,29 @@ logn = 9 it gives σ ≈ 2.8 instead of ≈ 4.05 and VCVio's solver rejected all
 - Level 0: `R0Equiv : R 0 ≃ₐ[ℤ] ℤ` (evaluation at X = −1). The base solver goes through it.
 - `ι`, `σ` are built as `ℤ`-algebra maps (`AdjoinRoot.liftAlgHom`) so `AdjoinRoot.algHom_ext`
   gives `σ ∘ ι = ι` and `σ ∘ σ = id` from their values on the root.
+
+## T5. Spec faithfulness: planted bugs (metric O4)
+`bash scripts/mutants/run.sh` (output: `logs/mutants.out`). Proof side: the bug is planted
+in a copy of the real source (`make_proof_mutants.py`) and the file is recompiled. Test
+side: the same bug in the executable solver (`ExecMutants.lean`), on 4×30 random pairs
+(logn 1–4), with reduction k = 0 and with a nonzero scalar k.
+
+| Mutant | Planted in | Proof (T3 chain) | Test k = 0 | Test k = scalar | Caught? |
+|---|---|---|---|---|---|
+| M0 original (control) | — | checks | 0/81 fail | 0/81 fail | — (no false alarm) |
+| M1 wrong σ sign (X ↦ X) | `Tower.σA` | fails at `σA_x` | 80/81 fail | 80/81 fail | yes, both |
+| M2 N f = a² + X·b² | `Tower.normPoly` | fails at `ι_mk_normPoly` (→ `hN`) | 33/34 fail | 33/34 fail | yes, both |
+| M3 no σ in the lift | `solve` (copy of NTRUSolve) | fails at `solve_correct` | 80/81 fail | 80/81 fail | yes, both |
+| M4 F and G swapped | `solve` | fails at `solve_correct` | 81/81 fail | 81/81 fail | yes, both |
+| M5 k applied only to F | `solve` | fails at `solve_correct` | **0/81 fail** | 81/81 fail | proof yes; test only with k ≠ 0 |
+
+Findings
+- **T4 as first specified (k = 0) cannot see M5** (F − 0·f = F). Fixed: `test/ExecTests.lean`
+  now also runs a nonzero scalar reduction (`redScalar`, 80/80 pass, all 80 outputs
+  changed by k). The proof catches M5 regardless, because `solve_correct` quantifies over
+  every `red`.
+- M1 is caught on the proof side at `σA_x`, whose *statement* fixes σ(X) = −X; Lean keeps
+  elaborating later proofs against that stated type, so `hN` itself does not re-fail. The
+  test side confirms σ = id really breaks the equation (80/81).
+- The surviving 1/81 for M1/M3 is a logn = 1 pair whose odd coefficients make σ g = g
+  irrelevant; M2 changes the norms, so fewer pairs are solvable (34 instead of 81).
