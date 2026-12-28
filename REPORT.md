@@ -133,6 +133,73 @@ No statement looked false. This is evidence, not proof.
 
 **Note for layer 5,** recorded as asked: `reduce_preserves` holds for **any** multiplier k. So however k is rounded (float or fixed point), the equation cannot break; rounding only affects shortness. Layer 5 therefore needs no numerical statement for Level B.
 
+## Mathlib-style rewrite (after task 3)
+
+Requested: rewrite the whole library to Mathlib's standards. Done; **no statement changed
+meaning**, but every statement's text did, so all 28 frozen statements were re-hashed with
+`approved_by: null` — including the 7 from your original `NTRUSolve.lean`, which you had
+approved by the freeze rule. They need your review again (the map below is for that).
+
+What "Mathlib standard" means here:
+
+* **Linters on:** `lakefile.toml` sets `weak.linter.mathlibStandardSet = true` and
+  `autoImplicit = false` (Mathlib's recommendation for downstream projects). The build has
+  0 lint warnings. Batteries' environment linters (`lake exe runLinter`, which Mathlib CI runs:
+  docBlame, simpNF, unusedArguments, …) pass on all 8 modules.
+* **File layout:** copyright header, imports, then a `/-! # Title … ## Main definitions …
+  ## Main statements … ## References -/` module docstring; docstrings on definitions and main
+  theorems; lines ≤ 100 characters.
+* **Naming:** types and `Prop`s in UpperCamelCase, data in lowerCamelCase, theorems in
+  snake_case named after their statement (`ntruEq_of_solve_eq_some`, `isSome_falconSolve_iff`),
+  dot notation on `NtruEq` (`h.reduce k`, `h.lift L`); no single-letter Greek identifiers.
+* **Proof style:** no `;` chains, `next … =>` instead of `rename_i`, `fun x ↦`, `variable`
+  sections.
+* **Not adopted:** the new module system (`module` / `public import`). Mathlib v4.37.0 itself
+  uses it, hence the build's "designed for use with the module system" notices; switching
+  needs `@[expose]` decisions for every definition and is a separate change.
+
+Re-run after the rewrite (all identical to before):
+
+* `check.sh`: status 0; audit 28 frozen, 26 axiom checks, 0 violations; T4 80/80 and
+  ALL OK against the sympy reference; VCVio 67/67.
+* Planted bugs (`scripts/mutants/run.sh`, `logs/mutants.out`): all 5 rejected by the proofs;
+  executable side M1 80/81, M2 33/34, M3 80/81, M4 81/81 outputs fail, M5 caught only with
+  nonzero `k` (0/81 → 81/81), control 0/81. **This re-verifies the "5/5" metric.**
+* Benchmark regenerated from the new sources: 60/60 tasks and solutions verify
+  (`logs/benchmark_verify.out`); `benchmark/README.md` is now generated from `index.json`.
+* Gate test (`scripts/test_gate.sh`): both planted violations still fail `check.sh`.
+
+### Name map (old → new)
+
+| File | Old | New |
+|---|---|---|
+| `NTRUSolve.lean` → `NtruSolve.lean` | `TowerLevel` fields `ι σ N hN` | `embed conj norm embed_norm` |
+| | `reduce_preserves k h` | `NtruEq.reduce h k` (argument order: `h` first) |
+| | `base_case` | `NtruEq.of_bezout` |
+| | `lift_preserves L h` | `NtruEq.lift L h` |
+| | `solve_correct` | `ntruEq_of_solve_eq_some` |
+| `Tower.lean` | `φ`, `R`, `x` | `towerPoly`, `TowerRing`, `gen` |
+| | `ι`, `σ`, `ιA`, `σA`, `N` | `embed`, `conj`, `embedAlgHom`, `conjAlgHom`, `fieldNorm` |
+| | `hN`, `N_mk`, `level` | `embed_fieldNorm`, `fieldNorm_mk`, `towerLevel` |
+| | `ev`, `od`, `decomp`, `ev_decomp`, `od_decomp` | `evenPart`, `oddPart`, `eq_expand_evenPart_add`, `evenPart_expand_add`, `oddPart_expand_add` |
+| | `x_pow`, `expand_φ`, `σ_ι`, `σ_σ`, `mk_decomp`, `ι_mk_normPoly` | `gen_pow_two_pow`, `expand_towerPoly`, `conj_embed`, `conj_conj`, `mk_eq_embed_add`, `embed_mk_normPoly` |
+| | `R0Equiv`, `x_zero` | `towerRingZeroEquiv`, `gen_zero` |
+| `Concrete.lean` → `Solver.lean` | `normDown` | `iterNorm` |
+| | `baseSolver_correct`, `baseSolver_isSome_iff` | `ntruEq_of_baseSolver_eq_some`, `isSome_baseSolver_iff` |
+| | `falconSolve_correct`, `falconSolve_isSome_iff`, `falconSolve_exists`, `solve_isSome_iff` | `ntruEq_of_falconSolve_eq_some`, `isSome_falconSolve_iff`, `exists_falconSolve_eq_some`, `isSome_solve_iff` |
+| `Coeffs.lean` | `toR`, `checkNtru_sound` | `toTowerRing`, `ntruEq_of_checkNtru` |
+| `Exec.lean` → `SolveList.lean` | `normL`, `iotaL`, `sigmaL`, `baseL`, `solveL`, `P` | `normList`, `embedList`, `conjList`, `baseSolveList`, `solveList`, `toPoly` |
+| | `solveL_correct` | `ntruEq_of_solveList_eq_some` |
+| `VCVioLink.lean` → `VCVio.lean` | `q`, `vcvio_output_sound` | `falconModulus`, `ntruEq_of_checkNtru_ofInt8` |
+| `Mitaka.lean` | `mitakaKeyGenCore(_correct, _isSome_iff)`, `…L…` | `keyGenCore`, `ntruEq_of_keyGenCore_eq_some`, `isSome_keyGenCore_iff`, `keyGenCoreList`, `ntruEq_of_keyGenCoreList_eq_some`; field `α` → `qualityBound` |
+| `SizeBound.lean` | `φQ`, `pb`, `l2pair`, `linf`, `gramSchmidtIdentity_holds` | `towerPolyRat`, `coeffBasis`, `l2Pair`, `lInf`, `gramSchmidtIdentity` |
+
+`NOTES.md` and `REPORT_overnight.md` are history and still use the old names.
+
+**Auditor change in this step:** the `variable` context in a statement hash now respects
+`section`/`namespace … end` scoping (before, a `variable` from a closed section leaked into
+later hashes; harmless but inaccurate).
+
 ## Log stats
 
 `logs/pipeline_attempts.jsonl` (schema v2, one line per attempt, retries included):

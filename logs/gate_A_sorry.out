@@ -1,33 +1,40 @@
 == lake build
-warning: FnDsaVerif/Mitaka.lean:71:8: declaration uses `sorry`
-⚠ [4830/4833] Ran FnDsaVerif.Mitaka:irArts
-⚠ [4831/4833] Built FnDsaVerif (6.2s)
+⚠ [4829/4833] Replayed FnDsaVerif.SizeBound
+⚠ [4830/4833] Ran FnDsaVerif.SizeBound:irArts
+⚠ [4831/4833] Built FnDsaVerif (54s)
 ⚠ [4832/4833] Ran FnDsaVerif:irArts
 Build completed successfully (4833 jobs).
 == audit (frozen hashes, sorry, axioms, native_decide)
-warning: not yet human-approved: FnDsa.Tower.φ
-warning: not yet human-approved: FnDsa.Tower.R
-warning: not yet human-approved: FnDsa.Tower.N
-warning: not yet human-approved: FnDsa.Tower.hN
-warning: not yet human-approved: FnDsa.Tower.level
+warning: not yet human-approved: FnDsa.NtruEq
+warning: not yet human-approved: FnDsa.TowerLevel
+warning: not yet human-approved: FnDsa.solve
+warning: not yet human-approved: FnDsa.NtruEq.reduce
+warning: not yet human-approved: FnDsa.NtruEq.of_bezout
+warning: not yet human-approved: FnDsa.NtruEq.lift
+warning: not yet human-approved: FnDsa.ntruEq_of_solve_eq_some
+warning: not yet human-approved: FnDsa.Tower.towerPoly
+warning: not yet human-approved: FnDsa.Tower.TowerRing
+warning: not yet human-approved: FnDsa.Tower.fieldNorm
+warning: not yet human-approved: FnDsa.Tower.embed_fieldNorm
+warning: not yet human-approved: FnDsa.Tower.towerLevel
 warning: not yet human-approved: FnDsa.Tower.baseSolver
 warning: not yet human-approved: FnDsa.Tower.falconSolve
-warning: not yet human-approved: FnDsa.Tower.falconSolve_correct
-warning: not yet human-approved: FnDsa.Tower.falconSolve_isSome_iff
-warning: not yet human-approved: FnDsa.Coeffs.toR
+warning: not yet human-approved: FnDsa.Tower.ntruEq_of_falconSolve_eq_some
+warning: not yet human-approved: FnDsa.Tower.isSome_falconSolve_iff
+warning: not yet human-approved: FnDsa.Coeffs.toTowerRing
 warning: not yet human-approved: FnDsa.Coeffs.mul
 warning: not yet human-approved: FnDsa.Coeffs.checkNtru
-warning: not yet human-approved: FnDsa.Coeffs.checkNtru_sound
-warning: not yet human-approved: FnDsa.Coeffs.solveL
-warning: not yet human-approved: FnDsa.Coeffs.solveL_correct
-warning: not yet human-approved: FnDsa.VCVioLink.vcvio_output_sound
-warning: not yet human-approved: FnDsa.Mitaka.mitakaKeyGenCore_correct
-warning: not yet human-approved: FnDsa.Mitaka.mitakaKeyGenCoreL_correct
+warning: not yet human-approved: FnDsa.Coeffs.ntruEq_of_checkNtru
+warning: not yet human-approved: FnDsa.Coeffs.solveList
+warning: not yet human-approved: FnDsa.Coeffs.ntruEq_of_solveList_eq_some
+warning: not yet human-approved: FnDsa.VCVio.ntruEq_of_checkNtru_ofInt8
+warning: not yet human-approved: FnDsa.Mitaka.ntruEq_of_keyGenCore_eq_some
+warning: not yet human-approved: FnDsa.Mitaka.ntruEq_of_keyGenCoreList_eq_some
 warning: not yet human-approved: FnDsa.SizeBound.GramSchmidtIdentity
-warning: not yet human-approved: FnDsa.SizeBound.gramSchmidtIdentity_holds
+warning: not yet human-approved: FnDsa.SizeBound.gramSchmidtIdentity
 warning: not yet human-approved: FnDsa.SizeBound.BabaiSizeBound
-SORRY: FnDsaVerif/Mitaka.lean:71: theorem gate_tmp_sorry : (1 : Nat) = 2 := sorry
-SORRY (build log): warning: FnDsaVerif/Mitaka.lean:71:8: declaration uses `sorry`
+SORRY: FnDsaVerif/Mitaka.lean:92: theorem gate_tmp_sorry : (1 : Nat) = 2 := sorry
+SORRY (build log): warning: FnDsaVerif/Mitaka.lean:92:8: declaration uses `sorry`
 audit: 28 frozen statements, 26 axiom checks, 2 violations
 AUDIT FAILED
 == executable tests (T4)
