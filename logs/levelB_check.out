@@ -1,0 +1,19 @@
+bi_mp_add_spec: 3000/3000
+bi_mp_sub_spec: 3000/3000
+bi_mp_half_spec: 3000/3000
+bi_mp_mmul_spec: 3000/3000
+sp_mp_montymul_spec: 3000/3000
+mp_set_spec: 3000/3000
+mp_norm_spec: 3000/3000
+zint_add_spec: 3000/3000
+zint_sub_spec: 3000/3000
+zint_mul_small_spec: 3000/3000
+zint_add_mul_small_spec: 3000/3000
+zint_mod_small_unsigned_spec: 3000/3000
+zint_negate_spec: 3000/3000
+zint_norm_zero_spec: 2569/2569
+PRIMES_good (size 308): 308/308
+mp_NTT_eval: 86/86
+mp_iNTT_mp_NTT: 92/92
+mp_NTT_mul: 88/88
+mp_mkgmigm_fst: 92/92
