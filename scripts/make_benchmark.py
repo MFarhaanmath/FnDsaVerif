@@ -12,7 +12,7 @@ import json, os, re, subprocess, sys
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
-FILES = ["NTRUSolve", "Tower", "Concrete", "Coeffs", "Exec"]
+FILES = ["NtruSolve", "Tower", "Solver", "Coeffs", "SolveList"]
 OUT = os.path.join(ROOT, "benchmark")
 
 AREAS = [  # (regex on proof+statement, Mathlib area)

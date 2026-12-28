@@ -74,10 +74,24 @@ def extract(entry):
     else:  # definitions/structures: the whole block, to the next top-level line
         mm = re.search(r"\n(?=\S)", rest)
         body = rest if mm is None else rest[:mm.start()]
-    # `variable` commands before the declaration are part of its statement
-    ctx = "".join(v.group(0) for v in
-                  re.finditer(r"^variable\b.*?(?=\n\S|\Z)", src[:m.start()], re.M | re.S))
-    return " ".join((ctx + "\n" + body).split())
+    return " ".join((variable_context(src[:m.start()]) + "\n" + body).split())
+
+
+def variable_context(prefix):
+    """The `variable` commands still in scope at the end of `prefix`: a `variable` belongs to
+    the innermost open `section`/`namespace` and goes out of scope at its `end`."""
+    scopes = [[]]
+    cmds = re.finditer(r"^(section|namespace|end|variable)\b.*?(?=\n\S|\Z)", prefix, re.M | re.S)
+    for c in cmds:
+        kw = c.group(1)
+        if kw in ("section", "namespace"):
+            scopes.append([])
+        elif kw == "end":
+            if len(scopes) > 1:
+                scopes.pop()
+        else:
+            scopes[-1].append(c.group(0))
+    return "\n".join(v for s in scopes for v in s)
 
 
 def sha(text): return hashlib.sha256(text.encode("utf-8")).hexdigest()

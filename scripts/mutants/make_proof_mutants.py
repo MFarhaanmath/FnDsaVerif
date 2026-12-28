@@ -7,19 +7,19 @@ root = os.path.join(os.path.dirname(__file__), "..", "..")
 out = os.path.join(os.path.dirname(__file__), "build")
 os.makedirs(out, exist_ok=True)
 tower = open(os.path.join(root, "FnDsaVerif", "Tower.lean"), encoding="utf-8").read()
-solve = open(os.path.join(root, "FnDsaVerif", "NTRUSolve.lean"), encoding="utf-8").read()
+solve = open(os.path.join(root, "FnDsaVerif", "NtruSolve.lean"), encoding="utf-8").read()
 
 M = {
   "M1_sigma_sign": (tower, [
-     ("(Algebra.ofId ℤ _) (-x (k + 1)) (by", "(Algebra.ofId ℤ _) (x (k + 1)) (by"),
-     ("    rw [Even.neg_pow (Nat.even_pow.mpr ⟨even_two, k.succ_ne_zero⟩), x_pow, neg_add_cancel])",
-      "    rw [x_pow, neg_add_cancel])")]),
+     ("(Algebra.ofId ℤ _) (-gen (k + 1)) (by", "(Algebra.ofId ℤ _) (gen (k + 1)) (by"),
+     ("    rw [Even.neg_pow (Nat.even_pow.mpr ⟨even_two, k.succ_ne_zero⟩), gen_pow_two_pow,\n      neg_add_cancel])",
+      "    rw [gen_pow_two_pow, neg_add_cancel])")]),
   "M2_norm_plus": (tower, [
-     ("def normPoly (p : ℤ[X]) : ℤ[X] := ev p ^ 2 - X * od p ^ 2",
-      "def normPoly (p : ℤ[X]) : ℤ[X] := ev p ^ 2 + X * od p ^ 2")]),
+     ("def normPoly (p : ℤ[X]) : ℤ[X] := evenPart p ^ 2 - X * oddPart p ^ 2",
+      "def normPoly (p : ℤ[X]) : ℤ[X] := evenPart p ^ 2 + X * oddPart p ^ 2")]),
   "M3_lift_no_sigma": (solve, [
-     ("      let F := (L n).ι F' * (L n).σ g\n      let G := (L n).ι G' * (L n).σ f",
-      "      let F := (L n).ι F' * g\n      let G := (L n).ι G' * f")]),
+     ("      let F := (L n).embed F' * (L n).conj g\n      let G := (L n).embed G' * (L n).conj f",
+      "      let F := (L n).embed F' * g\n      let G := (L n).embed G' * f")]),
   "M4_swap_FG": (solve, [
      ("      some (F - k * f, G - k * g)", "      some (G - k * g, F - k * f)")]),
   "M5_k_only_F": (solve, [

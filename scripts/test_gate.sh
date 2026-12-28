@@ -2,13 +2,13 @@
 # Proves the gate works: each planted violation must make scripts/check.sh fail,
 # and the auditor must name the violation. Files are restored from git afterwards.
 #   A. a temporary `sorry` in a library file (builds, with a warning)
-#   B. a weakened frozen statement: vcvio_output_sound gets an extra hypothesis
+#   B. a weakened frozen statement: ntruEq_of_checkNtru_ofInt8 gets an extra hypothesis
 #      `(hgate : logn ≤ 3)` (it now covers only n ≤ 8); the term proof still goes through
 #      and nothing downstream uses it, so the build passes and only the hash catches it.
 set -u
 cd "$(dirname "$0")/.."
 A=FnDsaVerif/Mitaka.lean
-B=FnDsaVerif/VCVioLink.lean
+B=FnDsaVerif/VCVio.lean
 git diff --quiet -- "$A" "$B" || { echo "refusing: $A or $B has uncommitted changes"; exit 2; }
 restore() { git checkout -q -- "$A" "$B"; }
 trap restore EXIT
@@ -33,12 +33,12 @@ restore
 python -I - "$B" <<'EOF'
 import sys
 p = sys.argv[1]; s = open(p, encoding="utf-8").read()
-old = "theorem vcvio_output_sound (logn : ℕ) (f g F G : Array Int8)\n"
+old = "theorem ntruEq_of_checkNtru_ofInt8 (logn : ℕ) (f g F G : Array Int8)\n"
 assert s.count(old) == 1
 s = s.replace(old, old + "    (hgate : logn ≤ 3)\n")
 open(p, "w", encoding="utf-8", newline="\n").write(s)
 EOF
-run_case B_frozen "FROZEN STATEMENT CHANGED: FnDsa.VCVioLink.vcvio_output_sound"
+run_case B_frozen "FROZEN STATEMENT CHANGED: FnDsa.VCVio.ntruEq_of_checkNtru_ofInt8"
 restore
 
 echo "== audit after restore"

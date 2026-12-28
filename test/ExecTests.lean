@@ -1,10 +1,18 @@
 /-
-  T4. Executable tests (testing, not proof): 20 random small (f, g) pairs with a solution
-  for each of n = 2, 4, 8, 16 coefficients. Each output is checked with `checkNtru`, and
-  the run fails (`#guard`) if any check fails. Results are also printed as JSON lines for
-  the independent Python reference `scripts/ntru_ref.py`.
+Copyright (c) 2026 Farhaan. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Farhaan
 -/
-import FnDsaVerif.Exec
+import FnDsaVerif.SolveList
+
+/-!
+# Executable tests for `solveList`
+
+Executable tests (testing, not proof): 20 random small (f, g) pairs with a solution
+for each of n = 2, 4, 8, 16 coefficients. Each output is checked with `checkNtru`, and
+the run fails (`#guard`) if any check fails. Results are also printed as JSON lines for
+the independent Python reference `scripts/ntru_ref.py`.
+-/
 
 open FnDsa.Coeffs
 
@@ -30,7 +38,7 @@ def randList (m s : ℕ) : List ℤ × ℕ := Id.run do
 /-- Iterated norm down to one coefficient. -/
 def bottomL : ℕ → List ℤ → List ℤ
   | 0, l => l
-  | n + 1, l => bottomL n (normL l)
+  | n + 1, l => bottomL n (normList l)
 
 structure Case where
   logn : ℕ
@@ -50,7 +58,7 @@ def collect (logn want : ℕ) (seed : ℕ) : List Case × ℕ := Id.run do
     let (f, s1) := randList (2 ^ logn) s
     let (g, s2) := randList (2 ^ logn) s1
     s := s2
-    match solveL q red0 logn f g with
+    match solveList q red0 logn f g with
     | none => pure ()
     | some (F, G) => out := out.push ⟨logn, f, g, F, G, checkNtru logn q f g F G⟩
   return (out.toList, tries)
@@ -72,7 +80,7 @@ def redScalar (f g F G : List ℤ) : List ℤ :=
 /-- Same pairs, solved with `redScalar`; all must pass `checkNtru`, and `k` must be nonzero
 somewhere (otherwise this run would add nothing). -/
 def scalarRun : List (Bool × Bool) := allCases.flatMap fun (cs, _) => cs.map fun c =>
-  match solveL q redScalar c.logn c.f c.g with
+  match solveList q redScalar c.logn c.f c.g with
   | none => (false, false)
   | some (F, G) => (checkNtru c.logn q c.f c.g F G, (F, G) != (c.F, c.G))
 

@@ -1,11 +1,19 @@
 /-
-  Harness for the VCVio link (run inside VCVio's environment, which is read-only here):
-    cd vendor/VCV-io && lake env lean ../../vcvio_link/RunSolver.lean
-  Samples Falcon-style (f, g), runs VCVio's executable `solve_NTRU`, and prints every
-  result as a JSON line. `scripts/vcvio_to_lean.py` turns them into `test/VCVioOutputs.lean`,
-  where our *proved* checker `FnDsa.Coeffs.checkNtru` certifies each output.
+Copyright (c) 2026 Farhaan. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Farhaan
 -/
 import LatticeCrypto.Falcon.Concrete.NTRUSolver
+
+/-!
+# Harness running VCVio's `solve_NTRU`
+
+Harness for the VCVio link (run inside VCVio's environment, which is read-only here):
+cd vendor/VCV-io && lake env lean ../../vcvio_link/RunSolver.lean
+Samples Falcon-style (f, g), runs VCVio's executable `solve_NTRU`, and prints every
+result as a JSON line. `scripts/vcvio_to_lean.py` turns them into `test/VCVioOutputs.lean`,
+where our *proved* checker `FnDsa.Coeffs.checkNtru` certifies each output.
+-/
 
 open Falcon.Concrete.NTRUSolver
 

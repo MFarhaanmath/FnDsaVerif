@@ -1,13 +1,21 @@
 /-
-  The VCVio link, execution side. Reads `logs/vcvio_outputs.jsonl`: outputs of VCVio's
-  executable `Falcon.Concrete.NTRUSolver.solve_NTRU` (vendor/VCV-io, produced by
-  `vcvio_link/RunSolver.lean`). Every output is certified by our *proved* checker:
-  `checkNtru_sound` turns `checkNtru n 12289 f g F G = true` into
-  `NtruEq 12289 (toR n f) (toR n g) (toR n F) (toR n G)` in `ℤ[X]/(X^(2^n)+1)`.
-  Fails (throws) if any output is rejected. Trusted glue: the JSON parsing below.
+Copyright (c) 2026 Farhaan. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Farhaan
 -/
 import FnDsaVerif.Coeffs
 import Lean.Data.Json
+
+/-!
+# Certifying VCVio's solver outputs
+
+The VCVio link, execution side. Reads `logs/vcvio_outputs.jsonl`: outputs of VCVio's
+executable `Falcon.Concrete.NTRUSolver.solve_NTRU` (vendor/VCV-io, produced by
+`vcvio_link/RunSolver.lean`). Every output is certified by our *proved* checker:
+`ntruEq_of_checkNtru` turns `checkNtru n 12289 f g F G = true` into
+`NtruEq 12289 (toTowerRing n f) (toTowerRing n g) (toTowerRing n F) (toTowerRing n G)` in `ℤ[X]/(X^(2^n)+1)`.
+Fails (throws) if any output is rejected. Trusted glue: the JSON parsing below.
+-/
 
 open Lean FnDsa.Coeffs
 
