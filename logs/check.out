@@ -1,39 +1,32 @@
 == lake build
-⚠ [1660/1916] Replayed FnDsaVerif.NTRUSolve
-⚠ [3968/3982] Replayed FnDsaVerif.Tower
-✔ [4192/4223] Built FnDsaVerif.Mitaka (3.9s)
-⚠ [4843/4847] Built FnDsaVerif.SizeBound (3.7s)
-✔ [4845/4847] Built FnDsaVerif (2.9s)
-Build completed successfully (4847 jobs).
-== forbidden tokens
-none
-== axioms
-'FnDsa.reduce_preserves' depends on axioms: [propext, Quot.sound]
-'FnDsa.base_case' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.lift_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Tower.hN' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Tower.N_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Tower.level' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Tower.R0Equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Tower.σ_ι' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Tower.σ_σ' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Tower.baseSolver_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Tower.baseSolver_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Tower.falconSolve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Tower.falconSolve_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Tower.falconSolve_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Coeffs.toR_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Coeffs.checkNtru_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Coeffs.toR_normL' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Coeffs.toR_iotaL' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Coeffs.toR_sigmaL' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Coeffs.solveL_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.VCVioLink.vcvio_output_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Mitaka.mitakaKeyGenCore_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Mitaka.mitakaKeyGenCore_isSome_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.Mitaka.mitakaKeyGenCoreL_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
-'FnDsa.SizeBound.gramSchmidtIdentity_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [4829/4833] Replayed FnDsaVerif.SizeBound
+⚠ [4830/4833] Ran FnDsaVerif.SizeBound:irArts
+⚠ [4831/4833] Replayed FnDsaVerif
+⚠ [4832/4833] Ran FnDsaVerif:irArts
+Build completed successfully (4833 jobs).
+== audit (frozen hashes, sorry, axioms, native_decide)
+warning: not yet human-approved: FnDsa.Tower.φ
+warning: not yet human-approved: FnDsa.Tower.R
+warning: not yet human-approved: FnDsa.Tower.N
+warning: not yet human-approved: FnDsa.Tower.hN
+warning: not yet human-approved: FnDsa.Tower.level
+warning: not yet human-approved: FnDsa.Tower.baseSolver
+warning: not yet human-approved: FnDsa.Tower.falconSolve
+warning: not yet human-approved: FnDsa.Tower.falconSolve_correct
+warning: not yet human-approved: FnDsa.Tower.falconSolve_isSome_iff
+warning: not yet human-approved: FnDsa.Coeffs.toR
+warning: not yet human-approved: FnDsa.Coeffs.mul
+warning: not yet human-approved: FnDsa.Coeffs.checkNtru
+warning: not yet human-approved: FnDsa.Coeffs.checkNtru_sound
+warning: not yet human-approved: FnDsa.Coeffs.solveL
+warning: not yet human-approved: FnDsa.Coeffs.solveL_correct
+warning: not yet human-approved: FnDsa.VCVioLink.vcvio_output_sound
+warning: not yet human-approved: FnDsa.Mitaka.mitakaKeyGenCore_correct
+warning: not yet human-approved: FnDsa.Mitaka.mitakaKeyGenCoreL_correct
+warning: not yet human-approved: FnDsa.SizeBound.GramSchmidtIdentity
+warning: not yet human-approved: FnDsa.SizeBound.gramSchmidtIdentity_holds
+warning: not yet human-approved: FnDsa.SizeBound.BabaiSizeBound
+audit: 28 frozen statements, 26 axiom checks, 0 violations
 == executable tests (T4)
 # n = 2: 20 solved, 20 pass checkNtru, 31 random pairs tried
 # n = 4: 20 solved, 20 pass checkNtru, 26 random pairs tried

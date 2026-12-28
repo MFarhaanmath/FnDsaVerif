@@ -1,0 +1,54 @@
+== lake build
+⚠ [4829/4833] Built FnDsaVerif.Mitaka (7.0s)
+⚠ [4830/4833] Ran FnDsaVerif.Mitaka:irArts
+⚠ [4831/4833] Built FnDsaVerif (6.5s)
+⚠ [4832/4833] Ran FnDsaVerif:irArts
+Build completed successfully (4833 jobs).
+== audit (frozen hashes, sorry, axioms, native_decide)
+warning: not yet human-approved: FnDsa.Tower.φ
+warning: not yet human-approved: FnDsa.Tower.R
+warning: not yet human-approved: FnDsa.Tower.N
+warning: not yet human-approved: FnDsa.Tower.hN
+warning: not yet human-approved: FnDsa.Tower.level
+warning: not yet human-approved: FnDsa.Tower.baseSolver
+warning: not yet human-approved: FnDsa.Tower.falconSolve
+warning: not yet human-approved: FnDsa.Tower.falconSolve_correct
+warning: not yet human-approved: FnDsa.Tower.falconSolve_isSome_iff
+warning: not yet human-approved: FnDsa.Coeffs.toR
+warning: not yet human-approved: FnDsa.Coeffs.mul
+warning: not yet human-approved: FnDsa.Coeffs.checkNtru
+warning: not yet human-approved: FnDsa.Coeffs.checkNtru_sound
+warning: not yet human-approved: FnDsa.Coeffs.solveL
+warning: not yet human-approved: FnDsa.Coeffs.solveL_correct
+warning: not yet human-approved: FnDsa.VCVioLink.vcvio_output_sound
+warning: not yet human-approved: FnDsa.Mitaka.mitakaKeyGenCore_correct
+warning: not yet human-approved: FnDsa.Mitaka.mitakaKeyGenCoreL_correct
+warning: not yet human-approved: FnDsa.SizeBound.GramSchmidtIdentity
+warning: not yet human-approved: FnDsa.SizeBound.gramSchmidtIdentity_holds
+warning: not yet human-approved: FnDsa.SizeBound.BabaiSizeBound
+FROZEN STATEMENT CHANGED: FnDsa.VCVioLink.vcvio_output_sound (FnDsaVerif/VCVioLink.lean) expected 9eaa9ffd839e got 44cba2ec4241
+audit: 28 frozen statements, 26 axiom checks, 1 violations
+AUDIT FAILED
+== executable tests (T4)
+# n = 2: 20 solved, 20 pass checkNtru, 31 random pairs tried
+# n = 4: 20 solved, 20 pass checkNtru, 26 random pairs tried
+# n = 8: 20 solved, 20 pass checkNtru, 29 random pairs tried
+# n = 16: 20 solved, 20 pass checkNtru, 31 random pairs tried
+# scalar reduction: 80/80 pass checkNtru, 80 outputs changed by k
+n= 2: 20 cases | stream ok | resultant 20/20 | fG-gF=q 20/20 | same (F,G) 20/20
+n= 4: 20 cases | stream ok | resultant 20/20 | fG-gF=q 20/20 | same (F,G) 20/20
+n= 8: 20 cases | stream ok | resultant 20/20 | fG-gF=q 20/20 | same (F,G) 20/20
+n=16: 20 cases | stream ok | resultant 20/20 | fG-gF=q 20/20 | same (F,G) 20/20
+ALL OK
+== VCVio outputs (link)
+# logn = 2: 9 VCVio outputs certified
+# logn = 3: 7 VCVio outputs certified
+# logn = 4: 6 VCVio outputs certified
+# logn = 5: 11 VCVio outputs certified
+# logn = 6: 11 VCVio outputs certified
+# logn = 7: 10 VCVio outputs certified
+# logn = 8: 8 VCVio outputs certified
+# logn = 10: 5 VCVio outputs certified
+# VCVio outputs certified by checkNtru: 67/67
+sympy: 67/67 VCVio outputs satisfy fG - gF = q with |F|,|G| <= 127
+== status: 1

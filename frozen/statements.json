@@ -1,0 +1,229 @@
+{
+  "note": "Frozen statements. Change only via the human gate: python -I scripts/audit.py --freeze NAME. approved_by=null means hashed but awaiting Farhaan's review.",
+  "statements": [
+    {
+      "name": "FnDsa.NtruEq",
+      "file": "FnDsaVerif/NTRUSolve.lean",
+      "decl": "NtruEq",
+      "kind": "def",
+      "approved_by": "Farhaan: user-provided NTRUSolve.lean (OVERNIGHT_TASKS.md freeze rule)",
+      "sha256": "049ad35c191ef6d7615303255d7e4dfba8a6a89b28dbedabc4861aa36928b392"
+    },
+    {
+      "name": "FnDsa.TowerLevel",
+      "file": "FnDsaVerif/NTRUSolve.lean",
+      "decl": "TowerLevel",
+      "kind": "def",
+      "approved_by": "Farhaan: user-provided NTRUSolve.lean (OVERNIGHT_TASKS.md freeze rule)",
+      "sha256": "70ffa642c0754d19d0aee62f2c81d132e385adad2f1510d57a57face34501d68"
+    },
+    {
+      "name": "FnDsa.solve",
+      "file": "FnDsaVerif/NTRUSolve.lean",
+      "decl": "solve",
+      "kind": "def",
+      "approved_by": "Farhaan: user-provided NTRUSolve.lean (OVERNIGHT_TASKS.md freeze rule)",
+      "sha256": "490de38afadb23ff44c0d8ea5890d7abb2ed365c57924b06cbac6dd8fb2d3ee0"
+    },
+    {
+      "name": "FnDsa.reduce_preserves",
+      "file": "FnDsaVerif/NTRUSolve.lean",
+      "decl": "reduce_preserves",
+      "kind": "theorem",
+      "approved_by": "Farhaan: user-provided NTRUSolve.lean (OVERNIGHT_TASKS.md freeze rule)",
+      "sha256": "50b47568a50e4ca5affc8394313987ae46afc1dd3b6b1fe32eac3cc5b2d60a9c"
+    },
+    {
+      "name": "FnDsa.base_case",
+      "file": "FnDsaVerif/NTRUSolve.lean",
+      "decl": "base_case",
+      "kind": "theorem",
+      "approved_by": "Farhaan: user-provided NTRUSolve.lean (OVERNIGHT_TASKS.md freeze rule)",
+      "sha256": "759645d9e5025f31f06ce50480a3d612384a2b3425f47a5c587d7099b23c78f7"
+    },
+    {
+      "name": "FnDsa.lift_preserves",
+      "file": "FnDsaVerif/NTRUSolve.lean",
+      "decl": "lift_preserves",
+      "kind": "theorem",
+      "approved_by": "Farhaan: user-provided NTRUSolve.lean (OVERNIGHT_TASKS.md freeze rule)",
+      "sha256": "017327d8bc2fc7a76bde75bc73fc6934446968d2c7a3e8792003bc0e85efdab8"
+    },
+    {
+      "name": "FnDsa.solve_correct",
+      "file": "FnDsaVerif/NTRUSolve.lean",
+      "decl": "solve_correct",
+      "kind": "theorem",
+      "approved_by": "Farhaan: user-provided NTRUSolve.lean (OVERNIGHT_TASKS.md freeze rule)",
+      "sha256": "cf8b3491c8e81906e91c0d49fb37db903908a3832fb81f2e439d5b0b0c24e584"
+    },
+    {
+      "name": "FnDsa.Tower.φ",
+      "file": "FnDsaVerif/Tower.lean",
+      "decl": "φ",
+      "kind": "def",
+      "approved_by": null,
+      "sha256": "c54a0afb6ef1adea7fea59dc29f55e6178762901c289aa7fa1a17872788860ae"
+    },
+    {
+      "name": "FnDsa.Tower.R",
+      "file": "FnDsaVerif/Tower.lean",
+      "decl": "R",
+      "kind": "def",
+      "approved_by": null,
+      "sha256": "777467070ab339e952eab632c66e72b69563b2a56a3cdde153e90911121b11a6"
+    },
+    {
+      "name": "FnDsa.Tower.N",
+      "file": "FnDsaVerif/Tower.lean",
+      "decl": "N",
+      "kind": "def",
+      "approved_by": null,
+      "sha256": "90ed8c39898e04d887f9524626dbffe63766684d9f4475f565349a3353fb5fe3"
+    },
+    {
+      "name": "FnDsa.Tower.hN",
+      "file": "FnDsaVerif/Tower.lean",
+      "decl": "hN",
+      "kind": "theorem",
+      "approved_by": null,
+      "sha256": "86e6cc67251c6b1121adf08527567d0d44f9aeb3954c31f91a3f907f365252ca"
+    },
+    {
+      "name": "FnDsa.Tower.level",
+      "file": "FnDsaVerif/Tower.lean",
+      "decl": "level",
+      "kind": "def",
+      "approved_by": null,
+      "sha256": "d33ec47be6f5225fccdfe0cc62883b0d84a7c5e1fbc1269889b9c24da7452720"
+    },
+    {
+      "name": "FnDsa.Tower.baseSolver",
+      "file": "FnDsaVerif/Concrete.lean",
+      "decl": "baseSolver",
+      "kind": "def",
+      "approved_by": null,
+      "sha256": "1293f0a47a578c23560753c15909d82e5ebbecab76f9a339756cff29bd51a87f"
+    },
+    {
+      "name": "FnDsa.Tower.falconSolve",
+      "file": "FnDsaVerif/Concrete.lean",
+      "decl": "falconSolve",
+      "kind": "def",
+      "approved_by": null,
+      "sha256": "c2ef2542c8bdff66b30d751810bbdc27ff3e144b3aec5ee082981b090497d39c"
+    },
+    {
+      "name": "FnDsa.Tower.falconSolve_correct",
+      "file": "FnDsaVerif/Concrete.lean",
+      "decl": "falconSolve_correct",
+      "kind": "theorem",
+      "approved_by": null,
+      "sha256": "e9a03c50812c6b483b17eb61a7f7cee80311d1e500bc4166c53f03448ebbc7af"
+    },
+    {
+      "name": "FnDsa.Tower.falconSolve_isSome_iff",
+      "file": "FnDsaVerif/Concrete.lean",
+      "decl": "falconSolve_isSome_iff",
+      "kind": "theorem",
+      "approved_by": null,
+      "sha256": "841906f05c0f271ff026c6bb0ebcc22e5d2689c217992024ae5fd9ed3310b8d2"
+    },
+    {
+      "name": "FnDsa.Coeffs.toR",
+      "file": "FnDsaVerif/Coeffs.lean",
+      "decl": "toR",
+      "kind": "def",
+      "approved_by": null,
+      "sha256": "59de617083191188f12d0e40006224980d974f7804831e960a8e2f7ee9149823"
+    },
+    {
+      "name": "FnDsa.Coeffs.mul",
+      "file": "FnDsaVerif/Coeffs.lean",
+      "decl": "mul",
+      "kind": "def",
+      "approved_by": null,
+      "sha256": "8da01e780793f62dc5b4caa41bbef51b9da92587b4bdd82373592bd816deed15"
+    },
+    {
+      "name": "FnDsa.Coeffs.checkNtru",
+      "file": "FnDsaVerif/Coeffs.lean",
+      "decl": "checkNtru",
+      "kind": "def",
+      "approved_by": null,
+      "sha256": "fa521bef7736d060d6745aeb1263bccaeaf351d71f975f9cb2c69659f4e3c08a"
+    },
+    {
+      "name": "FnDsa.Coeffs.checkNtru_sound",
+      "file": "FnDsaVerif/Coeffs.lean",
+      "decl": "checkNtru_sound",
+      "kind": "theorem",
+      "approved_by": null,
+      "sha256": "6c28261bfdb9a1a3a9760adba96ef928ab89fd78aa5634fb231e144e4b3d81b1"
+    },
+    {
+      "name": "FnDsa.Coeffs.solveL",
+      "file": "FnDsaVerif/Exec.lean",
+      "decl": "solveL",
+      "kind": "def",
+      "approved_by": null,
+      "sha256": "0d2dd3692011b541eb11590a105c5cbb96261354226ea80a830e629620dd4c80"
+    },
+    {
+      "name": "FnDsa.Coeffs.solveL_correct",
+      "file": "FnDsaVerif/Exec.lean",
+      "decl": "solveL_correct",
+      "kind": "theorem",
+      "approved_by": null,
+      "sha256": "b6617c9bf28d4637c95057d3a4ca74fb294fe996f97cda21382ea7cdfe4e7d1b"
+    },
+    {
+      "name": "FnDsa.VCVioLink.vcvio_output_sound",
+      "file": "FnDsaVerif/VCVioLink.lean",
+      "decl": "vcvio_output_sound",
+      "kind": "theorem",
+      "approved_by": null,
+      "sha256": "9eaa9ffd839e835122affdfad86d08e129d5a073b94ead20a23f0583590a8211"
+    },
+    {
+      "name": "FnDsa.Mitaka.mitakaKeyGenCore_correct",
+      "file": "FnDsaVerif/Mitaka.lean",
+      "decl": "mitakaKeyGenCore_correct",
+      "kind": "theorem",
+      "approved_by": null,
+      "sha256": "949068936e8924c5f27b665f9890c66ba35673c62a1b613a9886aacfb6a87bb2"
+    },
+    {
+      "name": "FnDsa.Mitaka.mitakaKeyGenCoreL_correct",
+      "file": "FnDsaVerif/Mitaka.lean",
+      "decl": "mitakaKeyGenCoreL_correct",
+      "kind": "theorem",
+      "approved_by": null,
+      "sha256": "b1cd8ced69afe6b9a65f84619a02fd25b35d0be1d26d3c5c1dd19594064fc6bc"
+    },
+    {
+      "name": "FnDsa.SizeBound.GramSchmidtIdentity",
+      "file": "FnDsaVerif/SizeBound.lean",
+      "decl": "GramSchmidtIdentity",
+      "kind": "def",
+      "approved_by": null,
+      "sha256": "bde1dc125419ae79499c44547ac2d831efc69651280119eca988186ccb300294"
+    },
+    {
+      "name": "FnDsa.SizeBound.gramSchmidtIdentity_holds",
+      "file": "FnDsaVerif/SizeBound.lean",
+      "decl": "gramSchmidtIdentity_holds",
+      "kind": "theorem",
+      "approved_by": null,
+      "sha256": "ac2dbf7fa2031dcd031395009731e7b29b7d6e7367c0f357b5cb39c92fcdce53"
+    },
+    {
+      "name": "FnDsa.SizeBound.BabaiSizeBound",
+      "file": "FnDsaVerif/SizeBound.lean",
+      "decl": "BabaiSizeBound",
+      "kind": "def",
+      "approved_by": null,
+      "sha256": "f6a5746e6370528336759a8df921afe0188959550f1c9b61ab9e9fe721f01169"
+    }
+  ]
+}
