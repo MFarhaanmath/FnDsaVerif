@@ -1,41 +1,58 @@
 /-
-  T3. The concrete corollary: `solve_correct` instantiated with Falcon's tower
-  `R k = ℤ[X]/(X^(2^k)+1)` (from `Tower.lean`) and the extended-gcd base solver.
-
-  * `falconSolve_correct` : every output `(F, G)` satisfies `f*G - g*F = q` in
-    `ℤ[X]/(X^(2^n)+1)`, whatever the Babai multipliers `red` are;
-  * `falconSolve_isSome_iff` : the solver succeeds iff
-    `gcd (N…N f) (N…N g) = 1` at level 0;
-  * `falconSolve_exists` : under that gcd condition a solution is returned.
+Copyright (c) 2026 Farhaan. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Farhaan
 -/
 import FnDsaVerif.Tower
 
+/-!
+# NTRUSolve on the Falcon tower
+
+This file instantiates the abstract solver `FnDsa.solve` with Falcon's tower
+`TowerRing k = ℤ[X]/(X ^ 2 ^ k + 1)` and an extended-gcd base solver.
+
+## Main definitions
+
+* `FnDsa.Tower.iterNorm n : TowerRing n → TowerRing 0`: the iterated field norm.
+* `FnDsa.Tower.bottom n f : ℤ`: the integer `iterNorm n f`, through `TowerRing 0 ≃ ℤ`.
+* `FnDsa.Tower.baseSolver q`: the extended-gcd solver at level `0`.
+* `FnDsa.Tower.falconSolve q red n`: NTRUSolve on `TowerRing n`.
+
+## Main statements
+
+* `FnDsa.Tower.ntruEq_of_falconSolve_eq_some`: every output `(F, G)` satisfies
+  `f * G - g * F = q` in `ℤ[X]/(X ^ 2 ^ n + 1)`, for all reduction multipliers.
+* `FnDsa.Tower.isSome_falconSolve_iff`: the solver succeeds if and only if
+  `gcd (bottom n f) (bottom n g) = 1`.
+* `FnDsa.Tower.exists_falconSolve_eq_some`: under that condition a solution is returned.
+-/
+
 namespace FnDsa.Tower
 
-/-- The iterated field norm `N ∘ … ∘ N : R n → R 0`. -/
-noncomputable def normDown : (n : ℕ) → R n → R 0
+/-- The iterated field norm `TowerRing n → TowerRing 0`. -/
+noncomputable def iterNorm : (n : ℕ) → TowerRing n → TowerRing 0
   | 0, f => f
-  | n + 1, f => normDown n (N n f)
+  | n + 1, f => iterNorm n (fieldNorm n f)
 
-/-- The integer at the bottom of the tower, `R0Equiv (N…N f)`. -/
-noncomputable def bottom (n : ℕ) (f : R n) : ℤ := R0Equiv (normDown n f)
+/-- The integer at the bottom of the tower: `iterNorm n f`, read in `ℤ`. -/
+noncomputable def bottom (n : ℕ) (f : TowerRing n) : ℤ := towerRingZeroEquiv (iterNorm n f)
 
-/-- The base solver over `R 0 ≅ ℤ`: if `gcd a b = 1` with Bézout `a·u + b·v = 1`
-(`u = Int.gcdA a b`, `v = Int.gcdB a b`), return `(F, G) = (-q v, q u)`. -/
-noncomputable def baseSolver (q : ℤ) (f g : R 0) : Option (R 0 × R 0) :=
-  if Int.gcd (R0Equiv f) (R0Equiv g) = 1 then
-    some (((-q * Int.gcdB (R0Equiv f) (R0Equiv g) : ℤ) : R 0),
-          ((q * Int.gcdA (R0Equiv f) (R0Equiv g) : ℤ) : R 0))
+/-- The base solver over `TowerRing 0 ≃ ℤ`: if `gcd a b = 1`, with Bézout coefficients
+`u = Int.gcdA a b`, `v = Int.gcdB a b`, return `(F, G) = (-q * v, q * u)`. -/
+noncomputable def baseSolver (q : ℤ) (f g : TowerRing 0) : Option (TowerRing 0 × TowerRing 0) :=
+  if Int.gcd (towerRingZeroEquiv f) (towerRingZeroEquiv g) = 1 then
+    some (((-q * Int.gcdB (towerRingZeroEquiv f) (towerRingZeroEquiv g) : ℤ) : TowerRing 0),
+      ((q * Int.gcdA (towerRingZeroEquiv f) (towerRingZeroEquiv g) : ℤ) : TowerRing 0))
   else none
 
 /-- The base solver succeeds exactly when the gcd is `1`. -/
-theorem baseSolver_isSome_iff (q : ℤ) (f g : R 0) :
-    (baseSolver q f g).isSome ↔ Int.gcd (R0Equiv f) (R0Equiv g) = 1 := by
+theorem isSome_baseSolver_iff (q : ℤ) (f g : TowerRing 0) :
+    (baseSolver q f g).isSome ↔ Int.gcd (towerRingZeroEquiv f) (towerRingZeroEquiv g) = 1 := by
   unfold baseSolver
   split_ifs with h <;> simp [h]
 
 /-- The base solver is correct. -/
-theorem baseSolver_correct (q : ℤ) :
+theorem ntruEq_of_baseSolver_eq_some (q : ℤ) :
     ∀ f g F G, baseSolver q f g = some (F, G) → NtruEq q f g F G := by
   intro f g F G h
   unfold baseSolver at h
@@ -43,55 +60,59 @@ theorem baseSolver_correct (q : ℤ) :
   simp only [Option.some.injEq, Prod.mk.injEq] at h
   obtain ⟨rfl, rfl⟩ := h
   unfold NtruEq
-  apply R0Equiv.injective
-  have hb := Int.gcd_eq_gcd_ab (R0Equiv f) (R0Equiv g)
+  apply towerRingZeroEquiv.injective
+  have hb := Int.gcd_eq_gcd_ab (towerRingZeroEquiv f) (towerRingZeroEquiv g)
   rw [hg] at hb
   simp only [map_sub, map_mul, map_intCast, Int.cast_id]
   push_cast at hb
   linear_combination (-q) * hb
 
-/-- Falcon's NTRUSolve on the concrete tower, with arbitrary Babai multipliers `red`. -/
-noncomputable def falconSolve (q : ℤ) (red : ∀ k, R k → R k → R k → R k → R k)
-    (n : ℕ) (f g : R n) : Option (R n × R n) :=
-  solve R level (baseSolver q) red n f g
+/-- Falcon's NTRUSolve on `TowerRing n`, with arbitrary size-reduction multipliers `red`. -/
+noncomputable def falconSolve (q : ℤ) (red : ∀ k, TowerRing k → TowerRing k → TowerRing k →
+    TowerRing k → TowerRing k) (n : ℕ) (f g : TowerRing n) : Option (TowerRing n × TowerRing n) :=
+  solve TowerRing towerLevel (baseSolver q) red n f g
 
-/-- **Concrete correctness of NTRUSolve.** Every output of the solver on
-`ℤ[X]/(X^(2^n)+1)` satisfies `f * G - g * F = q`. -/
-theorem falconSolve_correct (q : ℤ) (red : ∀ k, R k → R k → R k → R k → R k)
-    (n : ℕ) (f g F G : R n) (h : falconSolve q red n f g = some (F, G)) :
-    f * G - g * F = (q : R n) :=
-  solve_correct R level q (baseSolver q) red (baseSolver_correct q) n f g F G h
+/-- **Correctness of NTRUSolve on the Falcon tower.** Every output of the solver satisfies
+`f * G - g * F = q` in `ℤ[X]/(X ^ 2 ^ n + 1)`. -/
+theorem ntruEq_of_falconSolve_eq_some (q : ℤ)
+    (red : ∀ k, TowerRing k → TowerRing k → TowerRing k → TowerRing k → TowerRing k)
+    (n : ℕ) (f g F G : TowerRing n) (h : falconSolve q red n f g = some (F, G)) :
+    f * G - g * F = (q : TowerRing n) :=
+  ntruEq_of_solve_eq_some TowerRing towerLevel q (baseSolver q) red
+    (ntruEq_of_baseSolver_eq_some q) n f g F G h
 
-/-- The abstract solver succeeds iff the base solver succeeds on the iterated norms. -/
-theorem solve_isSome_iff (base : R 0 → R 0 → Option (R 0 × R 0))
-    (red : ∀ k, R k → R k → R k → R k → R k) :
-    ∀ (n : ℕ) (f g : R n),
-      (solve R level base red n f g).isSome ↔ (base (normDown n f) (normDown n g)).isSome := by
+/-- The abstract solver on the Falcon tower succeeds if and only if the base solver succeeds
+on the iterated norms. -/
+theorem isSome_solve_iff (base : TowerRing 0 → TowerRing 0 → Option (TowerRing 0 × TowerRing 0))
+    (red : ∀ k, TowerRing k → TowerRing k → TowerRing k → TowerRing k → TowerRing k) :
+    ∀ (n : ℕ) (f g : TowerRing n),
+      (solve TowerRing towerLevel base red n f g).isSome ↔
+        (base (iterNorm n f) (iterNorm n g)).isSome := by
   intro n
   induction n with
-  | zero => intro f g; rfl
+  | zero => exact fun _ _ ↦ Iff.rfl
   | succ n ih =>
     intro f g
-    have h := ih ((level n).N f) ((level n).N g)
+    have h := ih ((towerLevel n).norm f) ((towerLevel n).norm g)
     simp only [solve]
-    split <;> rename_i hs <;> rw [hs] at h <;> simpa [normDown, level] using h
+    split <;> next hs => rw [hs] at h; simpa [iterNorm, towerLevel] using h
 
-/-- **The solver succeeds exactly when the resultants are coprime**
-(`bottom n f = R0Equiv (N…N f)`). -/
-theorem falconSolve_isSome_iff (q : ℤ) (red : ∀ k, R k → R k → R k → R k → R k)
-    (n : ℕ) (f g : R n) :
+/-- **The solver succeeds exactly when the resultants are coprime.** -/
+theorem isSome_falconSolve_iff (q : ℤ)
+    (red : ∀ k, TowerRing k → TowerRing k → TowerRing k → TowerRing k → TowerRing k)
+    (n : ℕ) (f g : TowerRing n) :
     (falconSolve q red n f g).isSome ↔ Int.gcd (bottom n f) (bottom n g) = 1 := by
-  rw [falconSolve, solve_isSome_iff, baseSolver_isSome_iff]
+  rw [falconSolve, isSome_solve_iff, isSome_baseSolver_iff]
   rfl
 
-/-- **T3 main theorem.** If `gcd (N…N f) (N…N g) = 1` at level 0 then the solver
-returns some `(F, G)`, and every such pair satisfies `f*G - g*F = q`
-in `ℤ[X]/(X^(2^n)+1)`. -/
-theorem falconSolve_exists (q : ℤ) (red : ∀ k, R k → R k → R k → R k → R k)
-    (n : ℕ) (f g : R n) (hgcd : Int.gcd (bottom n f) (bottom n g) = 1) :
-    ∃ F G, falconSolve q red n f g = some (F, G) ∧ f * G - g * F = (q : R n) := by
+/-- If `gcd (bottom n f) (bottom n g) = 1`, the solver returns some `(F, G)`, and it
+satisfies `f * G - g * F = q` in `ℤ[X]/(X ^ 2 ^ n + 1)`. -/
+theorem exists_falconSolve_eq_some (q : ℤ)
+    (red : ∀ k, TowerRing k → TowerRing k → TowerRing k → TowerRing k → TowerRing k)
+    (n : ℕ) (f g : TowerRing n) (hgcd : Int.gcd (bottom n f) (bottom n g) = 1) :
+    ∃ F G, falconSolve q red n f g = some (F, G) ∧ f * G - g * F = (q : TowerRing n) := by
   obtain ⟨⟨F, G⟩, hFG⟩ :=
-    Option.isSome_iff_exists.mp ((falconSolve_isSome_iff q red n f g).mpr hgcd)
-  exact ⟨F, G, hFG, falconSolve_correct q red n f g F G hFG⟩
+    Option.isSome_iff_exists.mp ((isSome_falconSolve_iff q red n f g).mpr hgcd)
+  exact ⟨F, G, hFG, ntruEq_of_falconSolve_eq_some q red n f g F G hFG⟩
 
 end FnDsa.Tower

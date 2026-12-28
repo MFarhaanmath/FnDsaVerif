@@ -1,8 +1,8 @@
-import FnDsaVerif.NTRUSolve
+import FnDsaVerif.NtruSolve
 import FnDsaVerif.Tower
-import FnDsaVerif.Concrete
+import FnDsaVerif.Solver
 import FnDsaVerif.Coeffs
-import FnDsaVerif.Exec
-import FnDsaVerif.VCVioLink
+import FnDsaVerif.SolveList
+import FnDsaVerif.VCVio
 import FnDsaVerif.Mitaka
 import FnDsaVerif.SizeBound
