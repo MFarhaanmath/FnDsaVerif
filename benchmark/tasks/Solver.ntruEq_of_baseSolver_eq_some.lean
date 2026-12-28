@@ -1,0 +1,59 @@
+/-
+Copyright (c) 2026 Farhaan. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Farhaan
+-/
+import FnDsaVerif.Tower
+
+/-!
+# NTRUSolve on the Falcon tower
+
+This file instantiates the abstract solver `FnDsa.solve` with Falcon's tower
+`TowerRing k = ℤ[X]/(X ^ 2 ^ k + 1)` and an extended-gcd base solver.
+
+## Main definitions
+
+* `FnDsa.Tower.iterNorm n : TowerRing n → TowerRing 0`: the iterated field norm.
+* `FnDsa.Tower.bottom n f : ℤ`: the integer `iterNorm n f`, through `TowerRing 0 ≃ ℤ`.
+* `FnDsa.Tower.baseSolver q`: the extended-gcd solver at level `0`.
+* `FnDsa.Tower.falconSolve q red n`: NTRUSolve on `TowerRing n`.
+
+## Main statements
+
+* `FnDsa.Tower.ntruEq_of_falconSolve_eq_some`: every output `(F, G)` satisfies
+  `f * G - g * F = q` in `ℤ[X]/(X ^ 2 ^ n + 1)`, for all reduction multipliers.
+* `FnDsa.Tower.isSome_falconSolve_iff`: the solver succeeds if and only if
+  `gcd (bottom n f) (bottom n g) = 1`.
+* `FnDsa.Tower.exists_falconSolve_eq_some`: under that condition a solution is returned.
+-/
+
+namespace FnDsa.Tower
+
+/-- The iterated field norm `TowerRing n → TowerRing 0`. -/
+noncomputable def iterNorm : (n : ℕ) → TowerRing n → TowerRing 0
+  | 0, f => f
+  | n + 1, f => iterNorm n (fieldNorm n f)
+
+/-- The integer at the bottom of the tower: `iterNorm n f`, read in `ℤ`. -/
+noncomputable def bottom (n : ℕ) (f : TowerRing n) : ℤ := towerRingZeroEquiv (iterNorm n f)
+
+/-- The base solver over `TowerRing 0 ≃ ℤ`: if `gcd a b = 1`, with Bézout coefficients
+`u = Int.gcdA a b`, `v = Int.gcdB a b`, return `(F, G) = (-q * v, q * u)`. -/
+noncomputable def baseSolver (q : ℤ) (f g : TowerRing 0) : Option (TowerRing 0 × TowerRing 0) :=
+  if Int.gcd (towerRingZeroEquiv f) (towerRingZeroEquiv g) = 1 then
+    some (((-q * Int.gcdB (towerRingZeroEquiv f) (towerRingZeroEquiv g) : ℤ) : TowerRing 0),
+      ((q * Int.gcdA (towerRingZeroEquiv f) (towerRingZeroEquiv g) : ℤ) : TowerRing 0))
+  else none
+
+/-- The base solver succeeds exactly when the gcd is `1`. -/
+theorem isSome_baseSolver_iff (q : ℤ) (f g : TowerRing 0) :
+    (baseSolver q f g).isSome ↔ Int.gcd (towerRingZeroEquiv f) (towerRingZeroEquiv g) = 1 := by
+  unfold baseSolver
+  split_ifs with h <;> simp [h]
+
+/-- The base solver is correct. -/
+theorem ntruEq_of_baseSolver_eq_some (q : ℤ) :
+    ∀ f g F G, baseSolver q f g = some (F, G) → NtruEq q f g F G := by
+  sorry
+
+end FnDsa.Tower

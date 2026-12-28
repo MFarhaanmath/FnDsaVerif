@@ -1,0 +1,89 @@
+/-
+Copyright (c) 2026 Farhaan. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Farhaan
+-/
+import FnDsaVerif.Tower
+
+/-!
+# A verified checker for the NTRU equation on coefficient lists
+
+An element of `TowerRing n = ℤ[X]/(X ^ 2 ^ n + 1)` is given by its `2 ^ n` integer
+coefficients, lowest degree first. This file defines executable negacyclic arithmetic on such
+lists and an executable NTRU check, and proves them sound.
+
+## Main definitions
+
+* `FnDsa.Coeffs.toTowerRing n l`: the element of `TowerRing n` with coefficient list `l`.
+* `FnDsa.Coeffs.mul`: the executable negacyclic product.
+* `FnDsa.Coeffs.checkNtru n q f g F G`: decides `f * G - g * F = q` on coefficient lists.
+
+## Main statements
+
+* `FnDsa.Coeffs.toTowerRing_mul`: `mul` is multiplication in `TowerRing n`.
+* `FnDsa.Coeffs.ntruEq_of_checkNtru`: if the check passes, the NTRU equation holds for the
+  denoted elements. This is the bridge from any executable NTRU solver to the proved
+  specification.
+-/
+
+namespace FnDsa.Coeffs
+
+open FnDsa.Tower
+
+/-- The element of `TowerRing n` with coefficient list `l` (lowest degree first). -/
+noncomputable def toTowerRing (n : ℕ) : List ℤ → TowerRing n
+  | [] => 0
+  | c :: cs => (c : TowerRing n) + gen n * toTowerRing n cs
+
+/-! ### Executable negacyclic arithmetic -/
+
+/-- Coefficientwise sum. -/
+def add (l l' : List ℤ) : List ℤ := List.zipWith (· + ·) l l'
+
+/-- Coefficientwise difference. -/
+def sub (l l' : List ℤ) : List ℤ := List.zipWith (· - ·) l l'
+
+/-- Scalar multiple. -/
+def smul (c : ℤ) (l : List ℤ) : List ℤ := l.map (c * ·)
+
+/-- Multiplication by `X` modulo `X ^ N + 1`, where `N` is the length: rotate, negating the
+top coefficient. -/
+def mulX (l : List ℤ) : List ℤ :=
+  match l.reverse with
+  | [] => []
+  | a :: r => -a :: r.reverse
+
+/-- The negacyclic product (schoolbook, Horner in the first argument). The result has the
+length of the second argument. -/
+def mul : List ℤ → List ℤ → List ℤ
+  | [], b => List.replicate b.length 0
+  | a :: as, b => add (smul a b) (mulX (mul as b))
+
+/-- The constant polynomial `c` with `N` coefficients. -/
+def const (N : ℕ) (c : ℤ) : List ℤ := c :: List.replicate (N - 1) 0
+
+/-- The executable NTRU check: all four lists have `2 ^ n` coefficients and
+`f * G - g * F = q` holds coefficientwise modulo `X ^ 2 ^ n + 1`. -/
+def checkNtru (n : ℕ) (q : ℤ) (f g F G : List ℤ) : Bool :=
+  f.length == 2 ^ n && g.length == 2 ^ n && F.length == 2 ^ n && G.length == 2 ^ n &&
+    sub (mul f G) (mul g F) == const (2 ^ n) q
+
+/-! ### Lengths -/
+
+@[simp]
+theorem length_add (l l' : List ℤ) : (add l l').length = min l.length l'.length := by
+  simp [add]
+
+@[simp]
+theorem length_sub (l l' : List ℤ) : (sub l l').length = min l.length l'.length := by
+  simp [sub]
+
+@[simp]
+theorem length_smul (c : ℤ) (l : List ℤ) : (smul c l).length = l.length := by
+  simp [smul]
+
+@[simp]
+theorem length_mulX (l : List ℤ) : (mulX l).length = l.length := by
+  sorry
+
+end FnDsa.Coeffs

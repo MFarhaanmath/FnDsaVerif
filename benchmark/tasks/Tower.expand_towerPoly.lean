@@ -1,0 +1,63 @@
+/-
+Copyright (c) 2026 Farhaan. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Farhaan
+-/
+import Mathlib.Algebra.Polynomial.Expand
+import Mathlib.Algebra.Polynomial.Inductions
+import Mathlib.RingTheory.AdjoinRoot
+import FnDsaVerif.NtruSolve
+
+/-!
+# The Falcon tower `ℤ[X]/(X ^ 2 ^ k + 1)`
+
+This file builds the concrete tower of rings used by Falcon's NTRUSolve and shows that each
+step is a `FnDsa.TowerLevel`.
+
+## Main definitions
+
+* `FnDsa.Tower.towerPoly k`: the polynomial `X ^ 2 ^ k + 1`.
+* `FnDsa.Tower.TowerRing k`: the ring `ℤ[X]/(X ^ 2 ^ k + 1)`, with generator `gen k`.
+* `FnDsa.Tower.embed k : TowerRing k →+* TowerRing (k + 1)`, induced by `X ↦ X ^ 2`.
+* `FnDsa.Tower.conj k : TowerRing (k + 1) →+* TowerRing (k + 1)`, induced by `X ↦ -X`.
+* `FnDsa.Tower.fieldNorm k : TowerRing (k + 1) → TowerRing k`: writing
+  `f(X) = a(X ^ 2) + X * b(X ^ 2)`, `fieldNorm k f = a ^ 2 - X * b ^ 2`.
+* `FnDsa.Tower.towerLevel k`: the `FnDsa.TowerLevel` with these maps.
+* `FnDsa.Tower.towerRingZeroEquiv : TowerRing 0 ≃ₐ[ℤ] ℤ`, the base of the tower (`X ↦ -1`).
+
+## Main statements
+
+* `FnDsa.Tower.embed_fieldNorm`: the norm law `embed (fieldNorm f) = f * conj f`.
+* `FnDsa.Tower.fieldNorm_mk`: the norm is the even/odd formula for *every* representative,
+  not only for the one chosen to define it.
+
+## Implementation notes
+
+`fieldNorm` is defined through a chosen representative (`rep`), which makes the norm law
+immediate; `fieldNorm_mk` then shows that the choice does not matter.
+-/
+
+namespace FnDsa.Tower
+
+open Polynomial
+
+/-! ### The rings -/
+
+/-- The defining polynomial `X ^ 2 ^ k + 1` of level `k`. -/
+noncomputable def towerPoly (k : ℕ) : ℤ[X] := X ^ 2 ^ k + 1
+
+/-- Level `k` of the tower: `ℤ[X]/(X ^ 2 ^ k + 1)`. -/
+abbrev TowerRing (k : ℕ) : Type := AdjoinRoot (towerPoly k)
+
+/-- The generator `X` of level `k`. -/
+noncomputable abbrev gen (k : ℕ) : TowerRing k := AdjoinRoot.root (towerPoly k)
+
+theorem gen_pow_two_pow (k : ℕ) : gen k ^ 2 ^ k = -1 := by
+  have h := AdjoinRoot.mk_self (f := towerPoly k)
+  simp only [towerPoly] at h
+  exact eq_neg_of_add_eq_zero_left h
+
+theorem expand_towerPoly (k : ℕ) : expand ℤ 2 (towerPoly k) = towerPoly (k + 1) := by
+  sorry
+
+end FnDsa.Tower
