@@ -26,6 +26,116 @@ The previous report is in `REPORT_overnight.md`. Its metrics (62% reuse, 5/5 pla
   - Level B: every draft is `sorry`. Layers 2 (RNS/CRT), 4 (norm/lift) and 5 (reduction) have no statements yet.
   - Level C (refinement) and the Babai size bound (stated as a Prop only).
 
+## Guide to the 28 frozen statements (for your approval)
+
+**What you are approving.** For each entry, check that the plain-English line matches
+what you want the project to claim. You are approving the *statement*, not the proof.
+Once you approve one, the auditor stops anyone (me included) from changing its text
+without failing `check.sh`. To see the exact frozen text of any entry, run
+`python scripts/audit.py --show <name>`.
+
+**One caveat before you start.** Some frozen statements use helper definitions that are
+*not* frozen themselves: `embed`, `conj`, `normPoly`, `rep`, `bottom`, `iterNorm`,
+`towerRingZeroEquiv`, `add`/`sub`/`smul`/`mulX`/`const`, `normList`/`embedList`/
+`conjList`/`baseSolveList`, `ofInt8`, `falconModulus`, `MitakaParams`/`keyGenCore`/
+`keyGenCoreList`, and `K`/`toK`/`l2Pair`/`lInf`/`IsAdjoint`. Editing one of them changes
+what the frozen statements mean, and the hash check would not catch it. They are listed
+under each group below. My recommendation is to freeze them too once you've read them;
+say the word and I'll add them.
+
+### 1. The core claim: the abstract algorithm (`NtruSolve.lean`)
+
+| Name | Kind | In plain English |
+|---|---|---|
+| `NtruEq q f g F G` | def | **The NTRU equation** `f·G − g·F = q`, in any commutative ring. Everything else is about producing `F, G` that satisfy this. |
+| `TowerLevel S R` | def | **One step down the tower**: a small ring `S` inside a big ring `R`, with an `embed` map `S → R`, a conjugation `conj` on `R`, and a norm `R → S`. Also bundles the law `embed (norm f) = f · conj f`: that law is the one fact the proof needs. |
+| `solve` | def | **The NTRUSolve recursion**: at level 0, call a base solver. At level n+1, push `f, g` down by the norm, solve there, lift the answer back up as `F = embed F' · conj g` and `G = embed G' · conj f`, then subtract `k·f, k·g` for a reduction multiplier `k` chosen by an arbitrary function `red`. |
+| `NtruEq.reduce` | theorem | **Reduction never breaks correctness**: if `(F, G)` solves the equation, so does `(F − k·f, G − k·g)` for *any* `k`. So Babai rounding (float or fixed point) can only affect how short the keys are, never whether they are correct. |
+| `NtruEq.of_bezout` | theorem | **The base case over ℤ**: if `u·f + v·g = 1` then `F = −q·v, G = q·u` solves the equation. |
+| `NtruEq.lift` | theorem | **Lifting preserves correctness**: a solution for the norms at the lower level, lifted as in `solve`, is a solution at the upper level. |
+| `ntruEq_of_solve_eq_some` | theorem | **Main abstract theorem**: if the base solver is correct, then whenever `solve` returns `some (F, G)`, the pair satisfies the NTRU equation. Holds for every depth `n` and every `red`. |
+
+### 2. The actual rings ℤ[X]/(X^(2^k)+1) (`Tower.lean`)
+
+| Name | Kind | In plain English |
+|---|---|---|
+| `towerPoly k` | def | The polynomial `X^(2^k) + 1`. |
+| `TowerRing k` | def | The ring ℤ[X]/(X^(2^k)+1). Falcon-512 is `TowerRing 9`, Falcon-1024 is `TowerRing 10`. |
+| `fieldNorm k f` | def | **The field norm** from level k+1 down to level k. Split `f(X) = a(X²) + X·b(X²)`; the norm is `a² − X·b²`. |
+| `embed_fieldNorm` | theorem | **The norm law** (formerly `hN`): `embed (fieldNorm f) = f · conj f`, where `conj` sends `X ↦ −X`. |
+| `towerLevel k` | def | Packages `embed`, `conj`, `fieldNorm` and the norm law into a `TowerLevel`, so the abstract theorem applies to the real rings. |
+
+Unfrozen helpers used here: `embed` (`X ↦ X²`), `conj` (`X ↦ −X`), `normPoly` (`a² − X·b²`
+on polynomials), `rep` (some polynomial representing `f`; the norm is proved not to depend
+on which one).
+
+### 3. Falcon's solver (`Solver.lean`)
+
+| Name | Kind | In plain English |
+|---|---|---|
+| `baseSolver q f g` | def | At level 0 (`TowerRing 0 ≅ ℤ`, since X = −1): if `gcd(f, g) = 1`, return the Bézout solution, otherwise fail. |
+| `falconSolve q red n f g` | def | `solve` instantiated with the real tower and `baseSolver`. |
+| `ntruEq_of_falconSolve_eq_some` | theorem | **Falcon solver is correct**: if it returns `(F, G)` then `f·G − g·F = q` in ℤ[X]/(X^(2^n)+1). |
+| `isSome_falconSolve_iff` | theorem | **It succeeds exactly when it should**: it returns an answer if and only if, after taking the norm all the way down to ℤ, the two integers are coprime. Whatever `red` does. |
+
+Unfrozen helpers: `bottom n f` (norm all the way down, read as an integer), `iterNorm`,
+`towerRingZeroEquiv` (the identification `TowerRing 0 ≅ ℤ`).
+
+### 4. Executable coefficient lists (`Coeffs.lean`, `SolveList.lean`)
+
+| Name | Kind | In plain English |
+|---|---|---|
+| `toTowerRing n cs` | def | Reads a list of integers `[c₀, c₁, …]` as the ring element `c₀ + c₁X + …`. This is the bridge between "code" and "maths". |
+| `mul` | def | Schoolbook polynomial multiplication on lists, wrapping around with `X^(2^n) = −1`. |
+| `checkNtru n q f g F G` | def | **The executable checker**: all four lists have length `2^n`, and `f·G − g·F` computed with `mul`/`sub` equals the constant `q`. |
+| `ntruEq_of_checkNtru` | theorem | **Checker is sound**: if `checkNtru` says `true`, the NTRU equation really holds in the ring. This is what made the 67/67 VCVio certifications trustworthy. |
+| `solveList` | def | The same recursion as `solve`, but on lists, so it actually runs. |
+| `ntruEq_of_solveList_eq_some` | theorem | **Executable solver is correct**: for inputs of length `2^n`, any output it returns satisfies the NTRU equation. |
+
+Unfrozen helpers: `add`, `sub`, `smul`, `mulX`, `const` (list arithmetic), `normList`,
+`embedList`, `conjList`, `baseSolveList`.
+
+### 5. The link to VCVio (`VCVio.lean`)
+
+| Name | Kind | In plain English |
+|---|---|---|
+| `ntruEq_of_checkNtru_ofInt8` | theorem | Same soundness, for the exact data type VCVio outputs (arrays of `Int8`, modulus 12289). Accepted outputs of VCVio's `solve_NTRU` are proved correct. Note: this is per output (Level A), not "VCVio is correct" (Level B). |
+
+Unfrozen helpers: `ofInt8` (Int8 array → integer list), `falconModulus` (= 12289).
+
+### 6. Mitaka (`Mitaka.lean`)
+
+| Name | Kind | In plain English |
+|---|---|---|
+| `ntruEq_of_keyGenCore_eq_some` | theorem | Mitaka's key-generation completion step (which reuses Falcon's solver) is correct. |
+| `ntruEq_of_keyGenCoreList_eq_some` | theorem | The same, for the executable list version. |
+
+Unfrozen helpers: `MitakaParams`, `keyGenCore`, `keyGenCoreList`.
+
+### 7. Toward shortness (`SizeBound.lean`)
+
+| Name | Kind | In plain English |
+|---|---|---|
+| `GramSchmidtIdentity` | def | The algebraic identity behind Babai reduction: if `μ` is the exact (rational) projection coefficient, then `(F − μf, G − μg)` equals `q / (f·f* + g·g*)` times `(−g*, f*)`. Here `*` is the adjoint `X ↦ X⁻¹`. |
+| `gramSchmidtIdentity` | theorem | **Proved**: that identity holds. |
+| `BabaiSizeBound` | def | **Stated, not proved**: if `k` rounds `μ` to within ½ in every coefficient, the reduced pair `(F − kf, G − kg)` is at most the exact-projection length plus `(2^n / 2) · ‖(f, g)‖`. This is the shortness goal; approving it approves the *target* we would then try to prove. |
+
+Unfrozen helpers: `K n` (ℚ[X]/(X^(2^n)+1)), `toK`, `l2Pair` (Euclidean length of a pair),
+`lInf` (largest coefficient), `IsAdjoint`.
+
+### Things worth a second look
+
+- **`solve` takes `red` as an arbitrary function.** That is deliberate: it makes correctness
+  independent of how rounding is done. It also means these theorems say nothing about
+  shortness; that is only `BabaiSizeBound`'s job.
+- **`isSome_falconSolve_iff` is about the abstract solver**, not VCVio's code. Transferring it
+  is Level C.
+- **`BabaiSizeBound` uses the coefficient norm**, not the FFT/canonical-embedding norm that
+  Falcon's security analysis uses. They differ by a constant factor. Tell me if you want the
+  other one.
+- **`ntruEq_of_checkNtru_ofInt8`** covers only outputs that pass the check. It does not
+  claim VCVio never outputs a wrong answer.
+
 ## Task 2 — the gate
 
 `audit.py` checks four things, and any violation is exit 1:
